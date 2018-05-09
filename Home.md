@@ -1,1 +1,4 @@
-Welcome to the sepia-docs wiki!
+Welcome to the SEPIA wiki!
+
+Getting started:
+* [[Requirements]]
