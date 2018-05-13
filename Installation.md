@@ -2,6 +2,11 @@
 
 ## Raspberry Pi 3
 
+Quick-start for experienced makers/tinkerers:
+* Install the latest Raspbian lite (this doc was made for Raspbian Stretch)
+* Go to your router, fix your Pi IP and forward port 20726 to your Pi.
+* Login to your Pi and ... to be continued
+
 ### Starting from scratch 
 
 #### Installing a fresh Raspbian
@@ -30,6 +35,14 @@ This part depends a bit on the type of your router, but you should be able to fi
 2. Windows: Open Putty, type pi@[my-IP-I-remember] "Host Name" field (Port stays 22) and click "Open".
 Mac/Linux: Open a terminal an type "ssh pi@[my-IP-I-remember]
 3. You should see a password prompt now. Type "raspberry" (the default password of the Pi) and your are connected :-)
+4. First we finish the configuration. Type "sudo raspi-config" and the Raspbian config tool will open.
+5. Use the tool to:
+   * Define a new and secure password (and remember it!)
+   * Expand the file system (Advanced Options -> Expand ...)
+   * Since we need every bit of memory go to Advanced Options -> Memory Split and set the memory to 16MB (we don't have a display anyway ^^)
+   * Finish and reboot
+6. Wait for the reboot then login to your Pi again via SSH (with your new password).
+
 
 ## Services
 
