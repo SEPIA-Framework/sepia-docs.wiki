@@ -15,7 +15,21 @@
 dtoverlay=pi3-disable-wifi
 dtoverlay=pi3-disable-bt
 ```
-6. Put the Micro-SD in your Rasperry Pi 3 and plug it in.
+6. Put the Micro-SD in your Raspberry Pi 3 and plug it in (network and power).
+
+#### Interlude: Setting up your router
+This part depends a bit on the type of your router, but you should be able to find additional info if you get stuck doing a web-search for "port forwarding [my router name]" and "set fixed static IP for a device in router". Here are the common steps:
+1. Login to your router (e.g. via fritz.box, o2.box, 192.168.0.1, etc...)
+2. Look for settings called "My/Local/Home Network" (or something similar) where you get an overview of all connected devices
+3. Look for "raspberrypi" in the devices list and write down the IP address, we need this to login via SSH.
+4. Now we want to fix this IP so you can always reach your Pi at the same address in your network. There should be a setting nearby called "fix/static IP addresses" were you can tell your router to connect the IP with the MAC address of your Raspberry Pi. This step might require a bit of try-and-error depending on your router, sorry for that.
+5. Final step here is to set-up port-forwarding to make our Pi reachable from outside. This will be necessary later to secure the server with a SSL certificate and make the SEPIA client work when you leave home. When you've found the router settings forward the port 20726 (default SEPIA port, can be changed) to the IP of your Raspberry Pi. Remember what you did here because we might want to return later ;-)
+
+#### Setting up Raspbian to run SEPIA
+1. Remember your Raspberry Pi IP? Good :-) We will use it now to connect via SSH. To do this you'll need a SSH tool. UNIX systems like MacOS and Linux have one available out-of-the-box, Windows 10 seems to have one now as well, but if you are running Windows I recommend to download [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html).
+2. Windows: Open Putty, type pi@[my-IP-I-remember] "Host Name" field (Port stays 22) and click "Open".
+Mac/Linux: Open a terminal an type "ssh pi@[my-IP-I-remember]
+3. You should see a password prompt now. Type "raspberry" (the default password of the Pi) and your are connected :-)
 
 ## Services
 
