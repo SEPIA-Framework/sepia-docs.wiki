@@ -5,7 +5,8 @@
 Quick-start for experienced makers/tinkerers:
 * Install the latest Raspbian lite (this doc was made for Raspbian Stretch)
 * Go to your router, fix your Pi IP and forward port 20726 to your Pi.
-* Login to your Pi and ... to be continued
+* Login to your Pi install Oracle Java 8 and add these packages: ntpdate (to updated server time), ca-certificates, git, software-properties-common, nginx (as web-server and proxy). You can use the install script below to make life easier
+* ... to be continued
 
 ### Starting from scratch 
 
@@ -42,7 +43,15 @@ Mac/Linux: Open a terminal an type "ssh pi@[my-IP-I-remember]
    * Since we need every bit of memory go to Advanced Options -> Memory Split and set the memory to 16MB (we don't have a display anyway ^^)
    * Finish and reboot
 6. Wait for the reboot then login to your Pi again via SSH (with your new password).
+7. We will install a bunch of things now, mainly Oracle Java 8 and Nginx. To make life easier there is a script that will help you with that. To get it directly from this project we will create a folder and download it using wget:
+```
+mkdir ~/SEPIA
+cd ~/SEPIA
+wget https://raw.githubusercontent.com/SEPIA-Framework/sepia-raspberry-pi-setup/master/scripts/install-environment.sh
+```
+8. Now we'll download the latest version of SEPIA ...
 
+... to be continued
 
 ## Services
 
