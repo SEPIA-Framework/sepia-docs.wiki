@@ -50,6 +50,12 @@ cd ~/SEPIA
 wget https://raw.githubusercontent.com/SEPIA-Framework/sepia-raspberry-pi-setup/master/scripts/install-environment.sh
 ```
 8. Now we'll download the latest version of SEPIA ...
+9. ...
+10. Finally we take care that everything restarts properly when the server was down. To do that we add a cron-job:
+```
+crontab -e
+@reboot sleep 60; ~/SEPIA/on-reboot.sh;
+```
 
 ... to be continued
 
