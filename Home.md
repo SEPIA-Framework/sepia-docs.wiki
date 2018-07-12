@@ -1,7 +1,9 @@
-Welcome to the SEPIA wiki!
+## Welcome to the SEPIA wiki!
 
-PLEASE NOTE: we are still under construction, RELEASE will be SOON ;-)
+PLEASE NOTE: everything here is pretty new and still under construction, so things might change frequently or docs might be incomplete ;-)
 
-Getting started:
+### Getting started:
 * [[Requirements]]
-* [[Installation on Raspberry Pi 3 with Raspian Stretch|Installation]]
+* [Download and quick-start](https://github.com/SEPIA-Framework/sepia-installation-and-setup)
+* [[Preparation of a Raspberry Pi 3 with Raspian Stretch|Installation]]
+* [[Third-party services and (free) API keys|API-keys]]
