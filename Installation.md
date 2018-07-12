@@ -43,22 +43,23 @@ Mac/Linux: Open a terminal an type "ssh pi@[my-IP-I-remember]
    * Since we need every bit of memory go to Advanced Options -> Memory Split and set the memory to 16MB (we don't have a display anyway ^^)
    * Finish and reboot
 6. Wait for the reboot then login to your Pi again via SSH (with your new password).
-7. We will install a bunch of things now, mainly Oracle Java 8 and Nginx. To make life easier there are scripts in the SEPIA custom-bundle that will help you with that. To get it directly from this project we will create a folder and download it using wget:
+7. We will install a bunch of things now, mainly Oracle Java 8 and NGINX (optional web-server and reverse-proxy for SSL with Let's Encrypt). To make life easier there is a script in the SEPIA custom-bundle that will help you set up your environment. We will download it to a temporary folder using wget:
 ```
 mkdir ~/tmp
 cd ~/tmp
 wget https://raw.githubusercontent.com/SEPIA-Framework/sepia-raspberry-pi-setup/master/scripts/install-environment.sh
 ```
-8. Run the script with `sh install-environment.sh` and make sure everything completes without errors. The script will also download the latest version of the SEPIA custom-bundle.zip to the same folder.
-9. Extract the Zip-file to your home folder: `unzip SEPIA_custom-bundle.zip -d ~`  
-... continue [here](https://github.com/SEPIA-Framework/sepia-installation-and-setup#quick-start) with the SEPIA quick start guide ...
-10. Finally we take care that everything restarts properly when the server was down. To do that we add a cron-job:
+8. Run the script with `sh install-environment.sh` and follow each step in the menu (optionally skipping some if you know what you are doing ^^). Make sure everything completes without errors especially the part with Java, SEPIA download and SEPIA extract.
+9. Continue now with step 3 (setup) of the [SEPIA quick start guide](https://github.com/SEPIA-Framework/sepia-installation-and-setup#quick-start). When you are done return here.
+10. Finally we take care that everything restarts properly when the Raspberry Pi boots up. To do that we add a cron-job:
 ```
 crontab -e
 @reboot sleep 60; ~/SEPIA/on-reboot.sh;
-```
+```  
 
-... to be continued
+If everything worked out well you should have your own SEPIA Server now, reachable from within your private network (or everywhere via Ngrok if you followed the "next steps" part in the custom-bundle guide as well) :smiley: :robot: 
+
+... to be continued (with a tutorial on how to set up NGINX, Let's Encrypt and Duck-DNS to get a full-fledged SEPIA web-server with SSL)
 
 ## Services
 
