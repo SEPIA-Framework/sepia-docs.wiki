@@ -43,14 +43,15 @@ Mac/Linux: Open a terminal an type "ssh pi@[my-IP-I-remember]
    * Since we need every bit of memory go to Advanced Options -> Memory Split and set the memory to 16MB (we don't have a display anyway ^^)
    * Finish and reboot
 6. Wait for the reboot then login to your Pi again via SSH (with your new password).
-7. We will install a bunch of things now, mainly Oracle Java 8 and Nginx. To make life easier there is a script that will help you with that. To get it directly from this project we will create a folder and download it using wget:
+7. We will install a bunch of things now, mainly Oracle Java 8 and Nginx. To make life easier there are scripts in the SEPIA custom-bundle that will help you with that. To get it directly from this project we will create a folder and download it using wget:
 ```
-mkdir ~/SEPIA
-cd ~/SEPIA
+mkdir ~/tmp
+cd ~/tmp
 wget https://raw.githubusercontent.com/SEPIA-Framework/sepia-raspberry-pi-setup/master/scripts/install-environment.sh
 ```
-8. Now we'll download the latest version of SEPIA ...
-9. ...
+8. Run the script with `sh install-environment.sh` and make sure everything completes without errors. The script will also download the latest version of the SEPIA custom-bundle.zip to the same folder.
+9. Extract the Zip-file to your home folder: `unzip SEPIA_custom-bundle.zip -d ~`  
+... continue [here](https://github.com/SEPIA-Framework/sepia-installation-and-setup#quick-start) with the SEPIA quick start guide ...
 10. Finally we take care that everything restarts properly when the server was down. To do that we add a cron-job:
 ```
 crontab -e
@@ -62,4 +63,4 @@ crontab -e
 ## Services
 
 ### API-Keys
-Certain services require an API-key to work like the weather forecast for example. All integrated services usually offer a free API-key for a certain number of calls. Once you've obtained such a key you need to put it inside the config file of the SEPIA assist-server and restart the server to activate it (a more convenient way using the admin web-tools is under consideration).
+Certain services require an API-key to work like the weather forecast for example. All integrated services usually offer a free API-key for a certain number of calls. Once you've obtained such a key you need to put it inside the config file of the SEPIA assist-server and restart the server to activate it (a more convenient way using the admin web-tools is under consideration). Check out the details here: [[API-keys]].
