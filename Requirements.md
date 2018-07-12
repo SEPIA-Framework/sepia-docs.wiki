@@ -1,8 +1,11 @@
 # Server
 * Hardware with at least 1GB of RAM (e.g. Raspberry Pi 3)
-* Java run-time environment
+* Java run-time environment (tested with Oracle 1.8)
 * Elasticsearch as database
-* Nginx or Apache HTTP Server (as web-server and reverse-proxy)
+* Nginx, Apache HTTP Server or SEPIA-Reverse-Proxy (as web-server and reverse-proxy)
+
+If you want to run your own permanent server:
+
 * Port forwarding in your router (one port for the proxy)
 * Fix IP of server in your router
 * Dynamic DNS address (e.g. free ones from DuckDNS or MyFritz)
