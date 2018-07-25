@@ -54,7 +54,7 @@ wget https://raw.githubusercontent.com/SEPIA-Framework/sepia-raspberry-pi-setup/
 10. Finally we take care that everything restarts properly when the Raspberry Pi boots up. To do that we add a cron-job:
 ```
 crontab -e
-@reboot sleep 60; ~/SEPIA/on-reboot.sh;
+@reboot sleep 60 && ~/SEPIA/on-reboot.sh;
 ```  
 
 If everything worked out well you should have your own SEPIA Server now, reachable from within your private network (or everywhere via Ngrok if you followed the "next steps" part in the custom-bundle guide as well) :smiley: :robot: 
