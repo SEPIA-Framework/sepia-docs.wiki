@@ -47,9 +47,9 @@ Mac/Linux: Open a terminal an type "ssh pi@[my-IP-I-remember]
 ```
 mkdir ~/tmp
 cd ~/tmp
-wget https://raw.githubusercontent.com/SEPIA-Framework/sepia-raspberry-pi-setup/master/scripts/install-environment.sh
+wget https://raw.githubusercontent.com/SEPIA-Framework/sepia-installation-and-setup/master/scripts/install-environment-raspbian.sh
 ```
-8. Run the script with `sh install-environment.sh` and follow each step in the menu (optionally skipping some if you know what you are doing ^^). Make sure everything completes without errors especially the part with Java, SEPIA download and SEPIA extract.
+8. Run the script with `sh install-environment-raspbian.sh` and follow each step in the menu (optionally skipping some if you know what you are doing ^^). Make sure everything completes without errors especially the part with Java, SEPIA download and SEPIA extract.
 9. Continue now with step 3 (setup) of the [SEPIA quick start guide](https://github.com/SEPIA-Framework/sepia-installation-and-setup#quick-start). When you are done return here.
 10. Finally we take care that everything restarts properly when the Raspberry Pi boots up. To do that we add a cron-job:
 ```
