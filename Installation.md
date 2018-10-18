@@ -56,6 +56,10 @@ wget https://raw.githubusercontent.com/SEPIA-Framework/sepia-installation-and-se
 crontab -e
 @reboot sleep 60 && ~/SEPIA/on-reboot.sh;
 ```  
+Optionally we can add another cron-job (line below) that restarts the server every 2nd day at 4:30am:
+```
+30 4 1-31/2 * * ~/SEPIA/restart.sh > ~/SEPIA/restart.log
+```
 
 If everything worked out well you should have your own SEPIA Server now, reachable from within your private network (or everywhere via Ngrok if you followed the "next steps" part in the custom-bundle guide as well) :smiley: :robot: 
 
