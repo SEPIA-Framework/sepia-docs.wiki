@@ -5,7 +5,7 @@
 Quick-start for experienced makers/tinkerers:
 * Install the latest Raspbian lite (this doc was made for Raspbian Stretch)
 * Go to your router, fix your Pi IP and forward port 20726 to your Pi.
-* Login to your Pi install Oracle Java 8 and add these packages: ntpdate (to updated server time), ca-certificates, git, software-properties-common, nginx (as web-server and proxy). You can use the install script below to make life easier
+* Login to your Pi install Oracle Java 8 (Java 11 might work as well) and add these packages: ntpdate (to updated server time), ca-certificates, git, software-properties-common, nginx (as web-server and proxy). You can use the install script below to make life easier
 * ... to be continued
 
 ### Starting from scratch 
@@ -24,7 +24,7 @@ dtoverlay=pi3-disable-bt
 6. Put the Micro-SD in your Raspberry Pi 3 and plug it in (network and power).
 
 #### Interlude: Setting up your router
-This part depends a bit on the type of your router, but you should be able to find additional info if you get stuck doing a web-search for "port forwarding [my router name]" and "set fixed static IP for a device in router". Here are the common steps:
+This part depends a bit on the type of your router, but you should be able to find additional info if you get stuck doing a web-search for "port forwarding [my router name]" and "set fixed static IP for a device in router". This article is a good instruction as well: [How to forward ports on your router](https://www.howtogeek.com/66214/how-to-forward-ports-on-your-router/). Here are the common steps:
 1. Login to your router (e.g. via fritz.box, o2.box, 192.168.0.1, etc...)
 2. Look for settings called "My/Local/Home Network" (or something similar) where you get an overview of all connected devices
 3. Look for "raspberrypi" in the devices list and write down the IP address, we need this to login via SSH.
@@ -33,10 +33,10 @@ This part depends a bit on the type of your router, but you should be able to fi
 
 #### Setting up Raspbian to run SEPIA
 1. Remember your Raspberry Pi IP? Good :-) We will use it now to connect via SSH. To do this you'll need a SSH tool. UNIX systems like MacOS and Linux have one available out-of-the-box, Windows 10 seems to have one now as well, but if you are running Windows I recommend to download [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html).
-2. Windows: Open Putty, type pi@[my-IP-I-remember] "Host Name" field (Port stays 22) and click "Open".
-Mac/Linux: Open a terminal an type "ssh pi@[my-IP-I-remember]
+2. Windows: Open Putty, type pi@[my-IP-I-remember] into the "Host Name" field (Port stays 22) and click "Open".  
+Mac/Linux: Open a terminal an type `ssh pi@[my-IP-I-remember]`.
 3. You should see a password prompt now. Type "raspberry" (the default password of the Pi) and your are connected :-)
-4. First we finish the configuration. Type "sudo raspi-config" and the Raspbian config tool will open.
+4. First we finish the configuration. Type `sudo raspi-config` and the Raspbian config tool will open.
 5. Use the tool to:
    * Define a new and secure password (and remember it!)
    * Expand the file system (Advanced Options -> Expand ...)
