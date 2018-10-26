@@ -12,6 +12,11 @@ If you want to operate your own, publicly available, secure server:
 * Dynamic DNS address (e.g. free ones from DuckDNS or MyFritz)
 * SSL certificate (e.g. a free one from Let’s Encrypt)
 
+To use smart home devices:
+
+* A smart home automation system like [openHAB](https://www.openhab.org) (open-source)
+
+
 # Building your own release
 
 * Git (recommended) to download all necessary files from the public repositories
