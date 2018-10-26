@@ -10,3 +10,6 @@ To edit a user you first need to log-in as admin to the SEPIA-Assist server. On 
 ## Create new user
 If you switch to the 'User-Management' page you can now create new users or edit user roles. Depending on how your SEPIA-Assist server is set up you have to white-list users first (default setting) before you can create them.  
 To create a new user enter an email address (can be fake but a real one might be handy in the future for user self-service) then press 'put on whitelist' and you should see a success message. After that add the password for the user and press 'create'.
+
+## Edit user roles
+To modify user roles enter the 'UserID' of the user you want to edit, e.g. to give him smart home access then press 'get roles' and check the field 'Overwrite Roles' below. Add the role 'smarthomeguest' to the field like this `user, smarthomeguest` (keeping the existing entries) and press 'set roles'. Done :-)
