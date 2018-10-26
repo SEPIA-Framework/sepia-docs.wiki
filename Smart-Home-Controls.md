@@ -24,4 +24,4 @@ To modify user roles you first need to log-in as admin to the SEPIA-Assist serve
 
 If you want to assign your smart devices some extra info like the location (room) go to the 'Smart Home' page inside the admin tools and enter the address of your openHAB server in the 'Server' field. Press 'get devices' and modify the entries as required.  
   
-If everything worked out fine open your SEPIA client, log-in with your new _smarthomeguest_ user and try something like `Turn on the lights` ... hopefully you will see some action :-)
+If everything worked out fine open your SEPIA client, log-in with your new _smarthomeguest_ user and tell SEPIA something like `Turn on the lights` ... hopefully you will see some action :-)
