@@ -6,4 +6,5 @@ PLEASE NOTE: everything here is pretty new and still under construction, so thin
 * [[Requirements]]
 * [Download and quick-start](https://github.com/SEPIA-Framework/sepia-installation-and-setup)
 * [[Preparation of a Raspberry Pi 3 with Raspian Stretch|Installation]]
+* [[Create new users and edit user-roles|Create-and-Edit-Users|]]
 * [[Third-party services and (free) API keys|API-keys]]
