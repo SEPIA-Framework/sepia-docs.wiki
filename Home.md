@@ -10,5 +10,6 @@ PLEASE NOTE: everything here is pretty new and still under construction, so thin
 
 ### Next steps:
 * [[Third-party services and (free) API keys|API-keys]]
+* [[Securing your server and opening it to the world|SSL for your Server]]
 * [[Setting up a smart home system|Smart-Home-Controls]]
 * _Coming soon: setting up private speech recognition system_
