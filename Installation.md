@@ -4,9 +4,8 @@
 
 Quick-start for experienced makers/tinkerers:
 * Install the latest Raspbian lite (this doc was made for Raspbian Stretch)
-* Go to your router, fix your Pi IP and forward port 20726 to your Pi.
-* Login to your Pi install Oracle Java 8 (Java 11 might work as well) and add these packages: ntpdate (to updated server time), ca-certificates, git, software-properties-common, nginx (as web-server and proxy). You can use the install script below to make life easier
-* ... to be continued
+* Login to your RPi (e.g. remotely via SSH), install Java 8 (or higher) and add these packages: ntpdate (to updated server time), ca-certificates, git, software-properties-common, nginx (optional). You can use the install script below to make life easier.
+* (Optionally:) Go to your router, fix your RPi IP and forward port 20726 to your RPi.
 
 ### Starting from scratch 
 
@@ -23,8 +22,11 @@ dtoverlay=pi3-disable-bt
 ```
 6. Put the Micro-SD in your Raspberry Pi 3 and plug it in (network and power).
 
-#### Interlude: Setting up your router
-This part depends a bit on the type of your router, but you should be able to find additional info if you get stuck doing a web-search for "port forwarding [my router name]" and "set fixed static IP for a device in router". This article is a good instruction as well: [How to forward ports on your router](https://www.howtogeek.com/66214/how-to-forward-ports-on-your-router/). Here are the common steps:
+#### Interlude: Setting up your router (optional)
+
+NOTE: OPENING A CONNECTION TO YOUR PRIVATE NETWORK CAN RAISE SECURITY CONCERNS. PLEASE CONTINUE WITH THIS STEP ONLY WHEN YOU'VE INFORMED YOURSELF ABOUT THE RISKS (you can start [here](https://security.stackexchange.com/questions/84317/is-port-forwarding-inherently-unsafe)).
+
+Sometimes you want to reach your RPi from outside your private network. For these situations you need to tell your router to forward certain requests directly to your RPi. This part depends a bit on the type of your router, but you should be able to find additional info if you get stuck doing a web-search for "port forwarding [my router name]" and "set fixed static IP for a device in router". This article is a good instruction as well: [How to forward ports on your router](https://www.howtogeek.com/66214/how-to-forward-ports-on-your-router/). Here are the common steps:  
 1. Login to your router (e.g. via fritz.box, o2.box, 192.168.0.1, etc...)
 2. Look for settings called "My/Local/Home Network" (or something similar) where you get an overview of all connected devices
 3. Look for "raspberrypi" in the devices list and write down the IP address, we need this to login via SSH.
@@ -32,7 +34,7 @@ This part depends a bit on the type of your router, but you should be able to fi
 5. Final step here is to set-up port-forwarding to make our Pi reachable from outside. This will be necessary later to secure the server with a SSL certificate and make the SEPIA client work when you leave home. When you've found the router settings forward the port 20726 (default SEPIA port, can be changed) to the IP of your Raspberry Pi. Remember what you did here because we might want to return later ;-)
 
 #### Setting up Raspbian to run SEPIA
-1. Remember your Raspberry Pi IP? Good :-) We will use it now to connect via SSH. To do this you'll need a SSH tool. UNIX systems like MacOS and Linux have one available out-of-the-box, Windows 10 seems to have one now as well, but if you are running Windows I recommend to download [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html).
+1. Remember your Raspberry Pi IP from the previous step? Good :-) If you don't you can try to use "raspberrypi.local" as address (this is the default RPi "hostname" and will point to the IP on most networks). We will use it now to connect to the RPi via SSH. To do this you'll need a SSH tool. UNIX systems like MacOS and Linux have one available out-of-the-box, Windows 10 seems to have one as well, but if you are running Windows I recommend to download [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html).
 2. Windows: Open Putty, type pi@[my-IP-I-remember] into the "Host Name" field (Port stays 22) and click "Open".  
 Mac/Linux: Open a terminal an type `ssh pi@[my-IP-I-remember]`.
 3. You should see a password prompt now. Type "raspberry" (the default password of the Pi) and your are connected :-)
@@ -43,14 +45,14 @@ Mac/Linux: Open a terminal an type `ssh pi@[my-IP-I-remember]`.
    * Since we need every bit of memory go to Advanced Options -> Memory Split and set the memory to 16MB (we don't have a display anyway ^^)
    * Finish and reboot
 6. Wait for the reboot then login to your Pi again via SSH (with your new password).
-7. We will install a bunch of things now, mainly Oracle Java 8 and NGINX (optional web-server and reverse-proxy for SSL with Let's Encrypt). To make life easier there is a script in the SEPIA custom-bundle that will help you set up your environment. We will download it to a temporary folder using wget:
+7. We will install Java 8 now and a few additional packages. To make life easier there is a script in the SEPIA-Home bundle that will help you set up your environment. Download it to a temporary folder using wget:
 ```
 mkdir ~/tmp
 cd ~/tmp
 wget https://raw.githubusercontent.com/SEPIA-Framework/sepia-installation-and-setup/master/scripts/install-environment-raspbian.sh
 ```
 8. Run the script with `sh install-environment-raspbian.sh` and follow each step in the menu (optionally skipping some if you know what you are doing ^^). Make sure everything completes without errors especially the part with Java, SEPIA download and SEPIA extract.
-9. Continue now with step 3 (setup) of the [SEPIA quick start guide](https://github.com/SEPIA-Framework/sepia-installation-and-setup#quick-start). When you are done return here.
+9. Continue with step 3 (setup) of the [SEPIA quick start guide](https://github.com/SEPIA-Framework/sepia-installation-and-setup#quick-start). When you are done return here.
 10. Finally we take care that everything restarts properly when the Raspberry Pi boots up. To do that we add a cron-job:
 ```
 crontab -e
