@@ -3,6 +3,7 @@
 PLEASE NOTE: everything here is pretty new and still under construction, so things might change frequently or docs might be incomplete ;-)
 
 ### Getting started:
+* [Introduction to the framework](https://github.com/SEPIA-Framework/sepia-docs)
 * [[Requirements]]
 * [Download and quick-start](https://github.com/SEPIA-Framework/sepia-installation-and-setup)
 * [[Preparation of a Raspberry Pi 3 with Raspian Stretch|Installation]]
@@ -13,3 +14,6 @@ PLEASE NOTE: everything here is pretty new and still under construction, so thin
 * [[Securing your server and opening it to the world|SSL for your Server]]
 * [[Setting up a smart home system|Smart-Home-Controls]]
 * _Coming soon: setting up private speech recognition system_
+
+### Getting help:
+* [Post your questions and bug-reports here please](https://github.com/SEPIA-Framework/sepia-docs/issues)
