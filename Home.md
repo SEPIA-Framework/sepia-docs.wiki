@@ -15,5 +15,9 @@ PLEASE NOTE: everything here is pretty new and still under construction, so thin
 * [[Setting up a smart home system|Smart-Home-Controls]]
 * _Coming soon: setting up private speech recognition system_
 
+### Tutorials (blogs):
+* [Hosting your own, private, virtual assistant](https://medium.com/sepia-framework/hosting-your-own-private-virtual-assistant-533b86553d63) - SEPIA-Home installation guide
+* coming soon
+
 ### Getting help:
 * [Post your questions and bug-reports here please](https://github.com/SEPIA-Framework/sepia-docs/issues)
