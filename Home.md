@@ -17,7 +17,7 @@ PLEASE NOTE: everything here is pretty new and still under construction, so thin
 
 ### Tutorials (blogs):
 * [Hosting your own, private, virtual assistant](https://medium.com/sepia-framework/hosting-your-own-private-virtual-assistant-533b86553d63) - SEPIA-Home installation guide
-* coming soon
+* [Control your Windows system remotely via voice](https://medium.com/sepia-framework/control-your-windows-system-remotely-via-voice-a1cc40b794) - SEPIA Mesh-Node + Teach-UI guide
 
 ### Getting help:
 * [Post your questions and bug-reports here please](https://github.com/SEPIA-Framework/sepia-docs/issues)
