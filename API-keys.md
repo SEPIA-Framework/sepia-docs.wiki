@@ -10,10 +10,20 @@ Look for the config file "assist.*.properties" (usually "custom" when you are us
 
 **Info:** Currently the default weather service in SEPIA.  
 **Get key:** https://darksky.net/dev/register - 1000 calls per day free  
-**Value in config file:** forecast_io_key=...
+**Value in config file:**  
+`forecast_io_key=...`  
 
 ### Google Maps
 
 **Info:** Currently the default GEO-coder service in SEPIA. Required to get names for places and GPS coordinates.  
 **Get key:** https://cloud.google.com/maps-platform - ~10000 calls per month free  
-**Value in config file:** google_maps_key=...  
+**Value in config file:**  
+`google_maps_key=...`  
+
+### Spotify API
+
+**Info:** Required if you want to search the Spotify database and generate URIs for songs etc. that can be used to start the app.  
+**Get key:** Register here: https://www.spotify.com/de/signup/ then log-in here: https://developer.spotify.com/dashboard/ and go to: `CREATE CLIENT ID`, choose and app name (anything) and choose non-commercial. Finally click `show client secret` and copy the key.  
+**Values in config file:**  
+`spotify_client_id=...`  
+`spotify_client_secret=...`  
