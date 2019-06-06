@@ -3,13 +3,13 @@
 ## Setting up openHAB to work with SEPIA-Home installation
   
 ### Quick setup
-* Install openHAB smart home system
+* [Install](https://www.openhab.org/docs/installation/) openHAB smart home system
 * Add openHAB access URL to your SEPIA-Assist server config
 * Give your (or any) SEPIA user the `smarthomeguest` role to get access to the service
 * Use the SEPIA admin web-tools to check your openHAB connection and optionally tweak devices
 
 ### Long story
-This is still a bit more complicated that it should be, but if you've done it 2-3 times you'll notice it is not as complex as it looks ;-) A simplified setup is under construction.  
+This is still a bit more complicated than it should be, but if you've done it 2-3 times you'll notice it is not as hard as it looks ;-) A simplified setup is on the roadmap.  
 
 SEPIA can use a [openHAB](https://www.openhab.org/) server to control numerous smart home devices if the [SEPIA-Assist](https://github.com/SEPIA-Framework/sepia-assist-server) server and openHAB are in the same network (or you've decided to expose your openHAB server to the public).  
 Please see the openHAB [documentation](https://www.openhab.org/docs/#getting-started) for instructions on how to set up your openHAB server (is open-source and works nicely on a Raspberry Pi ^_^).  
