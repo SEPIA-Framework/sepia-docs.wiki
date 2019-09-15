@@ -31,7 +31,7 @@ SEPIA will recognize some items automatically depending on their "category" fiel
 #### Option A: If you create Items via Paper UI
 To assign devices a location go to the 'Smart Home' page inside the Control-HUB and press 'Load Hub Info' to get your HUB system and server address previously stored in the configuration file or enter system and URL manually. After that press 'Get Devices' to see a list of all items SEPIA was able to load from the openHAB server. Modify the entries as required. Changes are stored automatically and written from the Control-HUB directly to the openHAB server. To check if it worked press the 'Get Devices' button again and you should see the same list including your changes.
 
-#### Option B: If you create Items via .items File
+#### Option B: If you create Items via .items File (credits to [MtotheKay](https://github.com/MtotheKay))
 SEPIA uses the "tags" field of each openHAB Item to store the assigned type (e.g. `sepia-type=light`) and room (e.g. `sepia-room=livingroom`), but it seems that items directly assigned to a channel do not accept these "tags" modification. So either create a second item for each device and write a rule to set the value or create a group to control them. Since you usually don't want to control each type of device (e.g. each lamp) individually it is good practice to create groups per room.  
 If you don't know, go with the groups. For example: Create a lamp group for each room, assign it to the light items and add the tags for SEPIA in your .items file like this:
 ```
@@ -55,4 +55,5 @@ sepia-room
 
 The SEPIA Control-HUB should show the correct values now if you press 'Get Devices'.  
   
+### Testing
 If everything worked out fine open your SEPIA client, log-in with your new _smarthomeguest_ user and tell SEPIA something like `Turn on the lights` ... hopefully you will see some action :-)
