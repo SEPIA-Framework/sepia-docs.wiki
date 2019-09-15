@@ -56,4 +56,6 @@ sepia-room
 The SEPIA Control-HUB should show the correct values now if you press 'Get Devices'.  
   
 ### Testing
-If everything worked out fine open your SEPIA client, log-in with your new _smarthomeguest_ user and tell SEPIA something like `Turn on the lights` ... hopefully you will see some action :-)
+If everything worked out fine open your SEPIA client, log-in with your new _smarthomeguest_ user and tell SEPIA something like `Turn on the lights` ... hopefully you will see some action :-)  
+  
+To manually test your openHAB Items configuration you can enter the URL `http://<openHAB Server Address>:8080/rest/items/<item name>` into your browser address field and check if the tags field lists `sepia-type` and/or `sepia-room`.
