@@ -1,5 +1,5 @@
-# Admin-Tools
-The [admin web-tools](https://github.com/SEPIA-Framework/sepia-admin-tools) (aka SEPIA Control-HUB) can be used to manage your users. In SEPIA-Home they are already included and hosted via the SEPIA-Assist server. You should be able to open them via a link like this:  
+# Control-HUB (Admin-Tools)
+The [SEPIA Control-HUB (aka admin web-tools)](https://github.com/SEPIA-Framework/sepia-admin-tools) can be used to manage your users. In SEPIA-Home they are already included and hosted via the SEPIA-Assist server. You should be able to open them via a link like this:  
 `http://[my-sepia-assist-ip]:20721/tools/index.html`  
   
 There is also a public version at https://sepia-framework.github.io/tools/index.html but please note that you need to set up your SEPIA server with an SSL certificate (HTTPS access) to be able to use it (cross-origin security).  
