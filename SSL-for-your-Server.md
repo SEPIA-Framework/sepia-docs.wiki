@@ -36,7 +36,7 @@ https://[my-duck-dns-domain]:20726/sepia/assist/app/index.html
 host name for server:
 https://[my-duck-dns-domain]:20726/sepia
 ```
-or (if all your SSL traffic on port 443 is redirected):
+or (if all your SSL traffic on port 443 for this domain is redirected to [your-server-ip]:20726):
 ```
 https://[my-duck-dns-domain]/sepia/assist/app/index.html
 host name for server:
