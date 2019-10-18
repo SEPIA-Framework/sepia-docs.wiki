@@ -25,10 +25,13 @@ If you feel comfortable writing code (its Java but not toooo hard to understand 
   <img src="https://github.com/SEPIA-Framework/SEPIA-Framework.github.io/blob/master/img/code-ui.png" alt="S.E.P.I.A. Code-UI"/>
 </p>  
 
-# SEPIA Services SDK
+# SEPIA Services SDK, Web-API integration and Python-Bridge
 
 The [SEPIA Services SDK](https://github.com/SEPIA-Framework/sepia-sdk-java) is a set of tools to create complex custom smart services, test them and upload them to the server.  
-If you are familiar with Java then you'll feel at home right away, just follow the [SDK quick-start guide](https://github.com/SEPIA-Framework/sepia-sdk-java#quickstart).
+If you are familiar with Java then you'll feel at home right away, just follow the [SDK quick-start guide](https://github.com/SEPIA-Framework/sepia-sdk-java#quickstart).  
+  
+Since [v2.3.1](https://github.com/SEPIA-Framework/sepia-installation-and-setup/releases/tag/v2.3.1a) SEPIA natively supports the integration of external web-APIs to handle parts of the NLU (natural-language-understanding) and offers a tool to create such a web-API called the [Python-Bridge](https://github.com/SEPIA-Framework/sepia-python-bridge) (a lightweight Python server that uses the [FastAPI](https://github.com/tiangolo/fastapi) framework).  
+The Python-Bridge is also a very good starting point if you want to program most of your service logic in Python. To do this you can use the [PythonBridgeDemo-service](https://github.com/SEPIA-Framework/sepia-extensions/tree/master/smart-services/java) as a template and modify the `getResult` method to call your Python server for a result.
 
 # Can I create my own smart service without programming?
 
