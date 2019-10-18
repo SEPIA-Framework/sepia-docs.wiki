@@ -1,6 +1,6 @@
 ## Welcome to the SEPIA wiki!
 
-PLEASE NOTE: everything here is pretty new and still under construction, so things might change frequently or docs might be incomplete ;-)
+PLEASE NOTE: This site is still under construction, things might change or docs might be incomplete ;-)
 
 ### Getting started:
 * [Introduction to the framework](https://github.com/SEPIA-Framework/sepia-docs)
@@ -13,6 +13,7 @@ PLEASE NOTE: everything here is pretty new and still under construction, so thin
 * [[Third-party services and (free) API keys|API-keys]]
 * [[Securing your server and opening it to the world|SSL for your Server]]
 * [[Setting up a smart home system|Smart-Home-Controls]]
+* [[Creating your own smart service (aka: skill or voice action)|Creating-your-own-smart-service-(aka:-skill-or-voice-action)]]
 * _Coming soon: setting up private speech recognition system_
 
 ### Tutorials (blogs):
