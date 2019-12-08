@@ -1,5 +1,14 @@
 # Installation
 
+Here you will find more detailed instructions for certain platforms like the Raspberry Pi. Common instructions can be found [here](https://github.com/SEPIA-Framework/sepia-installation-and-setup).
+
+## Raspberry Pi 4
+
+Please see the RPi3 instructions below, most of it is still valid for the RPi4 as well. Some differences:
+* Use Raspbian Buster or higher
+* If you're using a model with 2GB RAM or more feel free to install Raspbian with desktop if you like
+* Recommended Java version is JDK-11, e.g.: `sudo apt-get install openjdk-11-jdk-headless`
+  
 ## Raspberry Pi 3
 
 Quick-start for experienced makers/tinkerers:
@@ -58,7 +67,9 @@ wget https://raw.githubusercontent.com/SEPIA-Framework/sepia-installation-and-se
 crontab -e
 @reboot sleep 60 && ~/SEPIA/on-reboot.sh;
 ```  
-Optionally we can add another cron-job (line below) that restarts the server every 2nd day at 4:30am:
+Please note that the reboot script contains the important line `sudo sysctl -w vm.max_map_count=262144` that is required for Elasticsearch to run stable. If you don't use this cron-jop make sure to call this line after your system boot. 
+   
+We can add another cron-job (line below) that restarts the server every 2nd day at 4:30am to keep everything clean and stable (recommended):
 ```
 30 4 1-31/2 * * ~/SEPIA/cronjob.sh;
 ```
