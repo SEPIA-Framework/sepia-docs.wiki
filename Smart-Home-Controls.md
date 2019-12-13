@@ -37,21 +37,39 @@ If you don't know, go with the groups. For example: Create a lamp group for each
 ```
 Group gLR_Light	"Dimmable Light Living Room [%s]"	<light>	["sepia-type=light", "sepia-room=livingroom"]
 ```
-Possible values (SEPIA-Home v2.3.0):  
+Possible values (SEPIA-Home v2.3.0 (bold) and upcoming in v2.4.0 (normal)):  
   
 sepia-type
-* light
-* heater
-* device
+* **light**
+* **heater**
+* tv
+* music_player
+* fridge
+* oven
+* coffee_maker
+* roller_shutter
+* power_outlet
+* sensor
+* **device**
+* other
+* hidden
 
 sepia-room
-* livingroom
-* kitchen
-* bedroom
-* bath
-* study
-* garage
-* shack
+* **livingroom**
+* diningroom
+* **kitchen**
+* **bedroom**
+* **bath**
+* **study**
+* office
+* childsroom
+* **garage**
+* basement
+* garden
+* **shack**
+* hallway
+* other
+* unassigned
 
 The SEPIA Control-HUB should show the correct values now if you press 'Get Devices'.  
   
