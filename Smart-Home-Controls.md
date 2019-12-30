@@ -42,7 +42,9 @@ The SEPIA admin and users with the _smarthomeadmin_ role can configure smart dev
 
 ## Additional features of the SEPIA Client
 
-From v0.20.0 on the SEPIA client (app) has a setting for the **'local device site'**. This setting can be used to assign a client to a certain room in your smart home enabling SEPIA to understand commands like "Light" without saying "Light in the living-room". To use this feature check settings page 1 in your app and look for 'device local site' below 'device ID'. If you choose 'home' as location and 'room' as type you can use the name field to select a specific room and the index if you have multiple rooms with the same name.
+From v0.20.0 on the SEPIA client (app) has a setting for the **'local device site'**. This setting can be used to assign a client device to a certain room in your smart home enabling SEPIA to understand commands like "Light" without saying "Light in the living-room". To use this feature check settings page 1 in your app and look for 'device site' below 'device ID'. If you choose 'home' as location and 'room' as type you can use the name field to select a specific room and the index if you have multiple rooms with the same name.  
+
+Another feature that can be configured from the account page of the client settings is the default temperature unit (C for Celsius, F for Fahrenheit). If the device unit and user request do not fit SEPIA will try to automatically convert the units (e.g. "set temperature to 80 degrees Fahrenheit" will be converted to Celsius if required). Compared to the 'device site' this setting is part of the user account and will be applied to the client during log-in.
 
 # Example HUB: openHAB
 
