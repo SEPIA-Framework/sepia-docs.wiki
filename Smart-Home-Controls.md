@@ -1,5 +1,8 @@
+SEPIA can use different smart home systems (often called HUBs in this document) to access and control smart home devices. Here you will find all the necessary info to connect SEPIA to one of these HUBs.
+
 # Quick setup
-SEPIA can use different smart home systems (often called HUBs in this document) to access and control smart home devices. Here you will find all the necessary info to connect SEPIA to one of these HUBs. The quick setup roughly looks like this: 
+
+The quick setup roughly looks like this: 
 * Install your favorite smart home HUB software (e.g. openHAB or FHEM)
 * Open the SEPIA Control-HUB and add the HUB server URL and name to your SEPIA-Assist server config (e.g.: `smarthome_hub_host=http://localhost:8080/test`, `smarthome_hub_name=test`)
 * Give your (or any) SEPIA user the `smarthomeguest` role to control devices and optionally the `smarthomeadmin` role to get access to the smart home configuration via SEPIA Control-HUB
@@ -32,6 +35,14 @@ The required roles are:
 * **smarthomeadmin** - to be able to load devices via the SEPIA Control-HUB and change device properties like 'type' (light, heater, ...) or 'room' (living-room, office, bath, ...).
 
 This can be done via the 'User Management' page in the SEPIA Control-HUB. Please see the ['Create and Edit Users'](https://github.com/SEPIA-Framework/sepia-docs/wiki/Create-and-Edit-Users) Wiki entry for more info.
+
+## Configuration of devices
+
+The SEPIA admin and users with the _smarthomeadmin_ role can configure smart devices for the use with SEPIA on the SEPIA Control-HUB Smart Home page. If the previous steps were successful you will be able to load devices from your smart home HUB and they will be shown as "cards" on the page. The device-cards can be used to change things like the device-type (light, roller shutter, tv, etc.), room (living-room, bath, etc.), room number (1, 212, 300, ...) and more complex settings like the state-type or even custom set commands. The latter is especially useful if SEPIA cannot identify the correct device and state type automatically or set commands are unknown to the HUB interface. You can read a bit more about this further down in the openHAB example. Feel free to [post your questions in the issues section](https://github.com/SEPIA-Framework/sepia-docs/issues).
+
+## Additional features of the SEPIA Client
+
+From v0.20.0 on the SEPIA client (app) has a setting for the **'local device site'**. This setting can be used to assign a client to a certain room in your smart home enabling SEPIA to understand commands like "Light" without saying "Light in the living-room". To use this feature check settings page 1 in your app and look for 'device local site' below 'device ID'. If you choose 'home' as location and 'room' as type you can use the name field to select a specific room and the index if you have multiple rooms with the same name.
 
 # Example HUB: openHAB
 
@@ -87,9 +98,27 @@ sepia-room
 * other
 * unassigned
 
+sepia-room-index
+* 1, 20, 303, ...
+
+sepia-state-type
+* number_plain
+* number_percent
+* number_temperature_c
+* number_temperature_f
+* text_binary (e.g. ON/OFF or OPEN/CLOSED)
+* text_raw
+
+sepia-set-cmds (expert setting)
+* JSON as string, e.g.: {"enable":"on", "disable":"off", "number":"pct <val>"}"
+
 The SEPIA Control-HUB should show the correct values now if you press 'Get Devices'.  
   
 To manually test your openHAB items configuration you can enter the URL `http://<openHAB Server Address>:8080/rest/items/<item name>` into your browser address field and check if the tags field lists `sepia-type` or `sepia-room` etc..
+
+# Example HUB: FHEM
+
+Documentation will be added soon :-)
   
 # Testing
 
