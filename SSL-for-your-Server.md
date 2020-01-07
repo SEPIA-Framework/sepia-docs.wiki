@@ -2,6 +2,12 @@
 
 To make your server available to the outside world you need a domain and a SSL certificate. Here you will find some ideas and support to get started. Also make sure that you have setup your network router with port-forwarding as described here: [[router port-forwarding|Installation#interlude-setting-up-your-router]].
 
+## Prelude: Protecting against brute-force login attempts and DDoS attacks
+
+When using a public server it is recommended to implement a **rate limit** via your proxy. A good article about it including examples can be found [HERE for Nginx](https://www.nginx.com/blog/rate-limiting-nginx/). Basically a rate limit prevents that users or potential attackers can send too many requests in a short time interval eventually guessing a user's password or crashing the server.  
+  
+In addition to the proxy controlled rate limit there is a native SEPIA security layer that can be set up using the property called `protected_accounts_list` in the core settings (see SEPIA Control HUB 'Core Settings' page). It lets you define specific accounts that will be temporarily blocked (~15-30min) after too many failed login attempts in a short time interval (NOTE: the **Admin and Assistant account are protected by default**). Here is an example of how you would protect the two accounts 'uid1007' and 'uid1009': `protected_accounts_list=[uid1007;;user1@sepia.local, uid1029;;user2@sepia.local]`. Note that user ID and email address need to be given as a combined string like this: 'id;;email'.
+
 ## SSL with DuckDNS and Let's Encrypt (currently Linux only)
 
 The easiest way to secure your SEPIA-Home server is to obtain a free domain via the dynamic DNS service [DuckDNS](https://www.duckdns.org/) and get free SSL certificate from [Let's Encrypt](https://letsencrypt.org/).  
