@@ -1,6 +1,4 @@
-# Reverse Proxy Setup
-
-## What is a reverse proxy and why do I need one?
+## What is a reverse proxy and why/when do I need one?
 
 A reverse proxy is lightweight server that acts as a central contact point for clients and distributes connection requests to any number of associated servers that are usually not accessible by a client. In addition it usually offers security features like rate-limiting, basic authentication or handling of SSL certificates and can work as a web-server.  
 SEPIA for example requires a reverse proxy if you want to access it safely from a public domain (e.g. example.com/sepia).
@@ -31,16 +29,16 @@ server {
 	index index.html index.htm;
 	
 	location /sepia/assist/ {
-		proxy_pass http://localhost:20721/;
+		proxy_pass http://[my-sepia-ip]:20721/;
 	}
 	location /sepia/teach/ {
-		proxy_pass http://localhost:20722/;
+		proxy_pass http://[my-sepia-ip]:20722/;
 	}
 	location /sepia/chat/ {
-		proxy_pass http://localhost:20723/;
+		proxy_pass http://[my-sepia-ip]:20723/;
 	}
 	location /sepia/chat/messages/ {
-		proxy_pass http://localhost:20723/messages/;
+		proxy_pass http://[my-sepia-ip]:20723/messages/;
 		proxy_http_version 1.1;
 		proxy_set_header Upgrade $http_upgrade;
 		proxy_set_header Connection $connection_upgrade;
@@ -50,7 +48,7 @@ server {
 	# ADD your SSL configuration here ...
 }
 ```
-Replace `[my-example-com]` and `[my-sepia-path]` with your own values and restart Nginx with `sudo nginx -s reload`.  
+Replace `[my-example-com]` (e.g. 'sepia.example.com') and `[my-sepia-ip]` (e.g. '192.168.0.10' or 'localhost') with your own values and restart Nginx with `sudo nginx -s reload`.  
 
 ## [Apache HTTP server](https://httpd.apache.org/docs/2.4/howto/reverse_proxy.html) example setup for SEPIA
 
