@@ -12,6 +12,7 @@ PLEASE NOTE: This site is still under construction, things might change or docs 
 
 ### Next steps:
 * [[Third-party services and (free) API keys|API-keys]]
+* [[Setting up a reverse proxy|Reverse-Proxy-Setup]]
 * [[Securing your server and opening it to the world|SSL for your Server]]
 * [[Setting up a smart home system|Smart-Home-Controls]]
 * [[Creating your own smart service (aka: skill or voice action)|Creating-your-own-smart-service-(aka:-skill-or-voice-action)]]
