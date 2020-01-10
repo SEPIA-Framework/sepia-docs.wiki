@@ -9,6 +9,7 @@ SEPIA for example requires a reverse proxy if you want to access it safely from 
 
 ## Apache example setup for SEPIA
 
+Many thanks to 'klausw' [from the FHEM forum](https://forum.fhem.de/index.php/topic,102000.msg1010780.html#msg1010780).  
 Create a new file at `/etc/apache2/sites-available/sepia.conf` and add the following content:
 
 ```
