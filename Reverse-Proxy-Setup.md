@@ -1,16 +1,61 @@
 # Reverse Proxy Setup
 
-**-- UNDER CONSTRUCTION --**
-
 ## What is a reverse proxy and why do I need one?
 
-A reverse proxy is lightweight server that acts as a central contact point for clients and distributes connection requests to any number of associated servers that are usually not accessible by a client. In addition it usually offers security features like rate-limiting or handling of SSL certificates.  
+A reverse proxy is lightweight server that acts as a central contact point for clients and distributes connection requests to any number of associated servers that are usually not accessible by a client. In addition it usually offers security features like rate-limiting, basic authentication or handling of SSL certificates and can work as a web-server.  
 SEPIA for example requires a reverse proxy if you want to access it safely from a public domain (e.g. example.com/sepia).
 
-## Apache example setup for SEPIA
+## SEPIA reverse proxy
+
+SEPIA has its [own reverse proxy](https://github.com/SEPIA-Framework/sepia-reverse-proxy) that is included in the SEPIA-Home installation ([SEPIA-Home/sepia-reverse-proxy) and can be used for testing, prototyping or local networks. In theory it works as main proxy as well but I'd recommend to use one of the more advanced proxies mentioned below.
+
+## [Nginx](https://nginx.org/en/) example setup for SEPIA
+
+SEPIA includes [sample scripts](https://github.com/SEPIA-Framework/sepia-installation-and-setup/tree/master/sepia-custom-bundle-folder/nginx) for Nginx in the SEPIA-Home folder (`[SEPIA-Home]/nginx`) and a deploy script at `[SEPIA-Home]/setup-nginx.sh`.  
+You can create your own file as well, for example `/etc/nginx/sites-enabled/sepia.conf` (Linux default folder) and add the following content:
+```
+# SEPIA WebSockets
+map $http_upgrade $connection_upgrade {
+	default upgrade;
+	''      close;
+}
+
+# SEPIA HTTPS
+server {
+	# port to listen to 
+	listen 443 ssl http2;
+	listen [::]:443 ssl http2;
+	# domain to listen to 
+	server_name [my-example-com];
+	
+	index index.html index.htm;
+	
+	location /sepia/assist/ {
+		proxy_pass http://localhost:20721/;
+	}
+	location /sepia/teach/ {
+		proxy_pass http://localhost:20722/;
+	}
+	location /sepia/chat/ {
+		proxy_pass http://localhost:20723/;
+	}
+	location /sepia/chat/messages/ {
+		proxy_pass http://localhost:20723/messages/;
+		proxy_http_version 1.1;
+		proxy_set_header Upgrade $http_upgrade;
+		proxy_set_header Connection $connection_upgrade;
+		proxy_read_timeout 14400;
+	}
+
+	# ADD your SSL configuration here ...
+}
+```
+Replace `[my-example-com]` and `[my-sepia-path]` with your own values and restart Nginx with `sudo nginx -s reload`.  
+
+## [Apache HTTP server](https://httpd.apache.org/docs/2.4/howto/reverse_proxy.html) example setup for SEPIA
 
 Many thanks to 'klausw' [from the FHEM forum](https://forum.fhem.de/index.php/topic,102000.msg1010780.html#msg1010780).  
-Create a new file at `/etc/apache2/sites-available/sepia.conf` and add the following content:
+Create a new file at `/etc/apache2/sites-available/sepia.conf` (Linux default folder) and add the following content:
 
 ```
 Define LOCATION sepia
