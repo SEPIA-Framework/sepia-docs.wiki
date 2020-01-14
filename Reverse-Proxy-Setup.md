@@ -73,6 +73,8 @@ ProxyPass /${LOCATION}/teach/ http://${HOST}:20722/
 ```
 Adjust the line `Define HOST localhost` according to the IP address of your SEPIA server(s) if the Apache proxy is not running on the same machine. Then load the new settings and restart your Apache web-server:
 ```
+sudo a2enmod proxy proxy_http
+sudo a2enmod proxy_wstunnel
 sudo a2ensite sepia.conf
 sudo systemctl reload apache2
 ```
