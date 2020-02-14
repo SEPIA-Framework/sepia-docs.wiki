@@ -78,3 +78,19 @@ sudo a2enmod proxy_wstunnel
 sudo a2ensite sepia.conf
 sudo systemctl reload apache2
 ```
+
+## Windows 10 (via command-prompt)
+
+Many thanks to 'whistler' [from the FHEM forum](https://forum.fhem.de/index.php/topic,102000.msg1024009.html#msg1024009)
+  
+Start [command-prompt (cmd) as administrator](https://www.howtogeek.com/194041/how-to-open-the-command-prompt-as-administrator-in-windows-8.1/) and type in the following commands with the proper IP addresses:
+```
+set SepiaServerIP=192.168.1.x
+set SepiaSTTIP=192.168.1.x
+netsh interface portproxy add v4tov4 listenport=20726 connectaddress=%SepiaServerIP%  connectport=20726 listenaddress=127.0.0.1
+netsh interface portproxy add v4tov4 listenport=20721 connectaddress=%SepiaServerIP%  connectport=20721 listenaddress=127.0.0.1
+netsh interface portproxy add v4tov4 listenport=20722 connectaddress=%SepiaServerIP%  connectport=20722 listenaddress=127.0.0.1
+netsh interface portproxy add v4tov4 listenport=20723 connectaddress=%SepiaServerIP%  connectport=20723 listenaddress=127.0.0.1
+netsh interface portproxy add v4tov4 listenport=20741 connectaddress=%SepiaSTTIP% connectport=20741 listenaddress=127.0.0.1
+```
+
