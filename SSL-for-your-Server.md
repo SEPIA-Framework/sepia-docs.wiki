@@ -6,9 +6,9 @@ Modern browsers consider websites/web-apps without proper SSL certificate (no HT
 
 There is one exception to the rule described above: The local addresses `http://localhost` and `http://127.0.0.1` are considered "secure" because they belong to the same machine that runs the website/web-app and the browser. This means you have 2 possible quick-fixes for this issue:
 * If you just need a secure client host it directly on the machine that runs the browser
-* If you need a secure client that connects to insecure local servers run a reverse-proxy and define local URLs for all your servers (this can later be used for self-signed SSL certificates or a "real" solution as described below)
+* If you need a secure client that connects to insecure local servers [run a reverse-proxy](https://github.com/SEPIA-Framework/sepia-docs/wiki/Reverse-Proxy-Setup) and define local URLs for all your servers (this can later be used for self-signed SSL certificates or a "real" solution as described below)
 
-Tutorials will follow soon ...
+To-do: Add Tutorials
 
 # Securing your server
 
