@@ -1,3 +1,15 @@
+# Troubles with Microphone or Server Access
+
+Modern browsers consider websites/web-apps without proper SSL certificate (no HTTPS) "insecure" and will block access to certain features like microphone, GPS and notifications. In addition any secure website will block access to insecure URLs (HTTP, WS, ...) which can be tricky to handle when your SEPIA servers run in your local private network without SSL protection.  
+
+## Quick Fixes (for local private networks)
+
+There is one exception to the rule described above: The local addresses `http://localhost` and `http://127.0.0.1` are considered "secure" because they belong to the same machine that runs the website/web-app and the browser. This means you have 2 possible quick-fixes for this issue:
+* If you just need a secure client host it directly on the machine that runs the browser
+* If you need a secure client that connects to insecure local servers run a reverse-proxy and define local URLs for all your servers (this can later be used for self-signed SSL certificates or a "real" solution as described below)
+
+Tutorials will follow soon ...
+
 # Securing your server
 
 To make your server available to the outside world you need a domain and a SSL certificate. Here you will find some ideas and support to get started. Also make sure that you have setup your network router with port-forwarding as described here: [[router port-forwarding|Installation#interlude-setting-up-your-router]].
