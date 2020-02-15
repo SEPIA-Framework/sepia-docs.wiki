@@ -1,7 +1,7 @@
 # Running the Server
 
 * Hardware with at least 1GB of RAM (e.g. Raspberry Pi 3)
-* Java run-time environment (tested with Oracle Java 8, OpenJDK should work as well)
+* Java run-time environment (tested with Oracle Java 8, and OpenJDK 11)
 * Elasticsearch as database
 * Nginx, Apache HTTP Server or SEPIA-Reverse-Proxy (as web-server and reverse-proxy)
 
@@ -14,7 +14,7 @@ If you want to operate your own, publicly available, secure server:
 
 To use smart home devices:
 
-* A smart home automation system like [openHAB](https://www.openhab.org) (open-source)
+* A smart home automation system like [openHAB](https://www.openhab.org) or [FHEM](https://www.fhem.de/) (both open-source, check the communities for SEPIA tutorials)
 
 
 # Building your own release
