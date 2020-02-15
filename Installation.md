@@ -2,6 +2,16 @@
 
 Here you will find more detailed instructions for certain platforms like the Raspberry Pi. Common instructions can be found [here](https://github.com/SEPIA-Framework/sepia-installation-and-setup).
 
+## Raspberry Pi in general
+
+Install Raspbian and download the installation script afterwards:
+```
+mkdir ~/tmp
+cd ~/tmp
+wget https://raw.githubusercontent.com/SEPIA-Framework/sepia-installation-and-setup/master/scripts/install-environment-raspbian.sh
+bash install-environment-raspbian.sh
+```
+
 ## Raspberry Pi 4
 
 Please see the RPi3 instructions below, most of it is still valid for the RPi4 as well. Some differences:
@@ -13,7 +23,7 @@ Please see the RPi3 instructions below, most of it is still valid for the RPi4 a
 
 Quick-start for experienced makers/tinkerers:
 * Install the latest Raspbian lite (this doc was made for Raspbian Stretch)
-* Login to your RPi (e.g. remotely via SSH), install Java 8 (or higher) and add these packages: ntpdate (to updated server time), ca-certificates, git, software-properties-common, nginx (optional). You can use the install script below to make life easier.
+* Login to your RPi (e.g. remotely via SSH), install Oracle Java 8 or OpenJDK 11 and add these packages: ntpdate (to updated server time), ca-certificates, git, software-properties-common, nginx (optional). You can use the install script below to make life easier.
 * (Optionally:) Go to your router, fix your RPi IP and forward port 20726 to your RPi.
 
 ### Starting from scratch 
