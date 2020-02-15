@@ -1,7 +1,7 @@
 # Running the Server
 
 * Hardware with at least 1GB of RAM (e.g. Raspberry Pi 3)
-* Java run-time environment (tested with Oracle Java 8, and OpenJDK 11)
+* Java run-time environment (tested with Oracle Java 8 and OpenJDK 11)
 * Elasticsearch as database
 * Nginx, Apache HTTP Server or SEPIA-Reverse-Proxy (as web-server and reverse-proxy)
 
@@ -20,5 +20,5 @@ To use smart home devices:
 # Building your own release
 
 * Git (recommended) to download all necessary files from the public repositories
-* Java 8+ and Maven to build the Java executable JAR files (SEPIA servers and tools)
+* Java 8+ and Maven to build the Java executable JAR files (SEPIA servers and tools). Note: Your Java build version will determine the minimum required version for users.
 * A build script for your OS (check [here](https://github.com/SEPIA-Framework/sepia-installation-and-setup) for different versions, e.g. apt for Debian)
