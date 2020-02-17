@@ -14,4 +14,5 @@ If you switch to the 'User Management' page you can now create new users or edit
 To create a new user enter an email address (can be fake but a real one might be handy in the future for user self-service) then press 'put on whitelist' and you should see a success message. After that add the password for the user and press 'create'.
 
 ## Edit user roles
-To modify user roles enter the 'UserID' of the user you want to edit, e.g. to give him smart home access then press 'get roles' and check the field 'Overwrite Roles' below. Add the role 'smarthomeguest' to the field like this `user, smarthomeguest` (keeping the existing entries) and press 'set roles'. Done :-)
+So features of SEPIA are restricted and require certain user-roles to work like smart home access for example. To modify user roles enter the 'UserID' of the user you want to edit and press 'get roles'. You should see the user's existing roles in the input field now. Add the role 'smarthomeguest' to the field like this `user, smarthomeguest` (keeping the existing entries) and press 'set roles'. Done :-)  
+Please note: You CANNOT modify the roles of the two core accounts ('superuser' and 'assistant').
