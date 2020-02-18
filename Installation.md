@@ -18,12 +18,14 @@ Please see the RPi3 instructions below, most of it is still valid for the RPi4 a
 * Use Raspbian Buster or higher
 * If you're using a model with 2GB RAM or more feel free to install Raspbian with desktop if you like
 * Recommended Java version is JDK-11, e.g.: `sudo apt-get install openjdk-11-jdk-headless`
+* Use the installation script mentioned above
   
 ## Raspberry Pi 3
 
 Quick-start for experienced makers/tinkerers:
-* Install the latest Raspbian Lite (this doc was made for Raspbian Stretch)
-* Login to your RPi (e.g. remotely via SSH), install Oracle Java 8 or OpenJDK 11 and add these packages: ntpdate (to updated server time), ca-certificates, git, software-properties-common, nginx (optional). You can use the install script below to make life easier.
+* Install the latest Raspbian Lite (the detailed RPi3 section was tested with Raspbian Stretch Lite)
+* Login to your RPi (e.g. remotely via SSH), install Oracle Java 8 or OpenJDK 11 (recommended)
+* Use the installation script mentioned above
 * (Optionally:) Go to your router, fix your RPi IP and forward port 20726 to your RPi.
 
 ### Starting from scratch 
