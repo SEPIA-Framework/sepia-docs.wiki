@@ -1,6 +1,6 @@
 # Introduction
 
-There are many ways to customize your SEPIA assistant but the most interesting one is probably building your own smart-service (aka "skill" or "voice action"). To do this you have a few options that will be explained in more detail below.
+There are many ways to customize your SEPIA assistant but the most interesting one probably is building your own voice triggers and smart-services (aka "skills" or "voice actions"). To do this you have a few options that will be explained in more detail below.
 
 ## Requirements
 * The Teach-UI for custom voice triggers can be used without any additional requirements
@@ -8,7 +8,7 @@ There are many ways to customize your SEPIA assistant but the most interesting o
 * The server admin needs to [add the role](https://github.com/SEPIA-Framework/sepia-docs/wiki/Create-and-Edit-Users) `developer` to any user that wants to upload a service.
 
 ## Good to know
-A new custom smart services is **only available to the user that uploaded it unless you've used the 'assistant' user** (core-account) to upload it to the server. If you want to share your service with other users consider submitting it to the [SEPIA extensions repository](https://github.com/SEPIA-Framework/sepia-extensions).
+A custom smart service is **only available to the user that uploaded it unless you've used the 'assistant' user** (core-account). If you want to share your service with other users consider submitting it to the [SEPIA extensions repository](https://github.com/SEPIA-Framework/sepia-extensions).
 
 # Teach-UI inside the client
 The Teach-UI available inside the official SEPIA app is the easiest possibility to create custom voice commands. Although this is technically not a new "service" it is still a very powerful feature especially when combined with [SEPIA Mesh-Node plugins](https://github.com/SEPIA-Framework/sepia-mesh-nodes). If you want to learn a bit more check out this blog article: [Control your Windows system remotely via voice](https://medium.com/sepia-framework/control-your-windows-system-remotely-via-voice-a1cc40b794). Here is a simple example that connects an existing SEPIA service with a custom trigger sentence:  
