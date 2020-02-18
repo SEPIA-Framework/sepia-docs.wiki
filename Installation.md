@@ -4,7 +4,7 @@ Here you will find more detailed instructions for certain platforms like the Ras
 
 ## Raspberry Pi in general
 
-Install Raspbian and download the installation script afterwards:
+If you're already running a fresh Raspbian (Lite) the recommended way to install SEPIA-Home server is to download the installation script:
 ```
 mkdir ~/tmp
 cd ~/tmp
@@ -22,7 +22,7 @@ Please see the RPi3 instructions below, most of it is still valid for the RPi4 a
 ## Raspberry Pi 3
 
 Quick-start for experienced makers/tinkerers:
-* Install the latest Raspbian lite (this doc was made for Raspbian Stretch)
+* Install the latest Raspbian Lite (this doc was made for Raspbian Stretch)
 * Login to your RPi (e.g. remotely via SSH), install Oracle Java 8 or OpenJDK 11 and add these packages: ntpdate (to updated server time), ca-certificates, git, software-properties-common, nginx (optional). You can use the install script below to make life easier.
 * (Optionally:) Go to your router, fix your RPi IP and forward port 20726 to your RPi.
 
