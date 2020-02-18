@@ -7,7 +7,7 @@ This section is about an additional way of creating custom commands and answers.
 ## Answers
 
 Quick start:
-* Add your own answers by creating files called 'answers_[code]_custom.txt'
+* Add your own answers by creating files called 'answers\_[code]\_custom.txt'
   
 Files in the 'answers' folder are typically called `answers_de.txt` or `answers_en.txt` where 'de' and 'en' are ISO-639-1 language codes. This means each supported language in SEPIA has its own file with predefined answers that can be used in services. Here are a few simple answer examples:
 ```
@@ -29,7 +29,7 @@ You can edit the given files as needed, but if you update SEPIA you will need to
 ## Predefined sentences for custom commands
 
 Quick start:
-* Add your own sentences and commands by creating files called 'chats_[code]_custom.txt' or 'teachIt_[code]_custom.txt'
+* Add your own sentences and commands by creating files called 'chats\_[code]\_custom.txt' or 'teachIt\_[code]\_custom.txt'
   
 Files in the 'commands' folder are typically called `chats_en.txt` or `teachIt_en.txt` (en=English) and serve two slightly different purposes. 'Chats' files are meant to be used for small-talk sentences and 'teachIt' files for sentences that represent actual services. 'teachIt' sentences have to be matched almost exactly to trigger whereas the matching threshold for small-talk sentences is a bit lower but they are only checked if nothing else in SEPIA's NLU-chain fit before. Here are a few basic examples:
 ```
@@ -41,4 +41,9 @@ A rough explanation:
 * Define the command that should be used as 2nd part.
 * Then add parameters like 'reply' to trigger a custom answer (<tag> or free text, compare to answers above) or things needed for a specific service.
 
-TIP: You can always use the "Assistant Testing" page inside the SEPIA Control HUB to test sentences and see what SEPIA currently understands. It is a good place as well if you want to find out parameter values for known commands ;-)
+**TIP:** You can always use the "Assistant Testing" page inside the SEPIA Control HUB to test sentences and see what SEPIA currently understands. It is a good place as well if you want to find out parameter values for known commands ;-)
+
+### Add your own sentences
+
+Create a new file called `chats_en_custom.txt` or `teachIt_en_custom.txt` (simply add '_custom' before the '.txt') and add sentences in the same format as seen above.
+
