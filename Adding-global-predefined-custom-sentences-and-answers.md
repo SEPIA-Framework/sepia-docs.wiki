@@ -31,4 +31,14 @@ You can edit the given files as needed, but if you update SEPIA you will need to
 Quick start:
 * Add your own sentences and commands by creating files called 'chats_[code]_custom.txt' or 'teachIt_[code]_custom.txt'
   
-Files in the 'commands' folder are typically called `chats_en.txt` or `teachIt_en.txt` (en=English) and serve two slightly different purposes.
+Files in the 'commands' folder are typically called `chats_en.txt` or `teachIt_en.txt` (en=English) and serve two slightly different purposes. 'Chats' files are meant to be used for small-talk sentences and 'teachIt' files for sentences that represent actual services. 'teachIt' sentences have to be matched almost exactly to trigger whereas the matching threshold for small-talk sentences is a bit lower but they are only checked if nothing else in SEPIA's NLU-chain fit before. Here are a few basic examples:
+```
+Hello;;		command=chat;;   reply=<chat_hello_0a>;;
+What to buy?;;	command=lists;;  list_type=<shopping>;;  action=<show>;;  reply=Here is some stuff||Check this out!
+```
+A rough explanation:
+* Start with the sentence that you want SEPIA to understand. The format is the same as in the Teach-UI. There are NO wildcards allowed because they can easily mess with everything else =) (If you need this check the regular expressions in the SDK ^^).
+* Define the command that should be used as 2nd part.
+* Then add parameters like 'reply' to trigger a custom answer (<tag> or free text, compare to answers above) or things needed for a specific service.
+
+TIP: You can always use the "Assistant Testing" page inside the SEPIA Control HUB to test sentences and see what SEPIA currently understands. It is a good place as well if you want to find out parameter values for known commands ;-)
