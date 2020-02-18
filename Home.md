@@ -15,8 +15,11 @@ PLEASE NOTE: This site is still under construction, things might change or docs 
 * [[Setting up a reverse proxy|Reverse-Proxy-Setup]]
 * [[Securing your server and opening it to the world|SSL for your Server]]
 * [[Setting up a smart home system|Smart-Home-Controls]]
-* [[Creating your own smart service (aka: skill or voice action)|Creating-your-own-smart-service-(aka:-skill-or-voice-action)]]
 * _Coming soon: setting up private speech recognition system_
+
+### Customizing SEPIA
+* [[Creating your own smart service (aka: skill or voice action)|Creating-your-own-smart-service-(aka:-skill-or-voice-action)]]
+* [[Adding global predefined custom sentences and answers|Adding-global-predefined-custom-sentences-and-answers]]
 
 ### Tutorials (blogs):
 * [Hosting your own, private, virtual assistant](https://medium.com/sepia-framework/hosting-your-own-private-virtual-assistant-533b86553d63) - SEPIA-Home installation guide
