@@ -2,9 +2,9 @@
 
 Here you will find more detailed instructions for certain platforms like the Raspberry Pi. Common instructions can be found [here](https://github.com/SEPIA-Framework/sepia-installation-and-setup).
 
-## Raspberry Pi in general
+## Raspberry Pi Installation via script
 
-If you're already running a fresh Raspbian (Lite) the recommended way to install SEPIA-Home server is to download the installation script:
+If you're already running a (fresh and clean) Raspbian Lite the recommended way to install SEPIA-Home server is to download the installation script and follow the on-screen instructions:
 ```
 mkdir ~/tmp
 cd ~/tmp
@@ -12,25 +12,9 @@ wget https://raw.githubusercontent.com/SEPIA-Framework/sepia-installation-and-se
 bash install-environment-raspbian.sh
 ```
 
-## Raspberry Pi 4
+## Starting from scratch 
 
-Please see the RPi3 instructions below, most of it is still valid for the RPi4 as well. Some differences:
-* Use Raspbian Buster or higher
-* If you're using a model with 2GB RAM or more feel free to install Raspbian with desktop if you like
-* Recommended Java version is JDK-11, e.g.: `sudo apt-get install openjdk-11-jdk-headless`
-* Use the installation script mentioned above
-  
-## Raspberry Pi 3
-
-Quick-start for experienced makers/tinkerers:
-* Install the latest Raspbian Lite (the detailed RPi3 section was tested with Raspbian Stretch Lite)
-* Login to your RPi (e.g. remotely via SSH), install Oracle Java 8 or OpenJDK 11 (recommended)
-* Use the installation script mentioned above
-* (Optionally:) Go to your router, fix your RPi IP and forward port 20726 to your RPi.
-
-### Starting from scratch 
-
-#### Installing a fresh Raspbian
+### Installing a fresh Raspbian
 1. Get the latest Raspbian lite (no desktop version): [downloads.raspberrypi.org](https://downloads.raspberrypi.org/raspbian_lite_latest)
 2. Get Etcher (portable) to flash Raspbian to your Micro-SD card (it's really easy): [etcher.io](https://etcher.io/)
 3. Open Etcher, select the Raspbian Zip-file you've downloaded, select your Card-reader with your Micro-SD card as target and start flashing.
@@ -43,7 +27,7 @@ dtoverlay=pi3-disable-bt
 ```
 6. Put the Micro-SD in your Raspberry Pi 3 and plug it in (network and power).
 
-#### Interlude: Setting up your router (optional)
+### Interlude: Setting up your router (optional)
 
 NOTE: OPENING A CONNECTION TO YOUR PRIVATE NETWORK CAN RAISE SECURITY CONCERNS. PLEASE CONTINUE WITH THIS STEP ONLY WHEN YOU'VE INFORMED YOURSELF ABOUT THE RISKS (you can start [here](https://security.stackexchange.com/questions/84317/is-port-forwarding-inherently-unsafe)).
 
@@ -54,7 +38,7 @@ Sometimes you want to reach your RPi from outside your private network. For thes
 4. Now we want to fix this IP so you can always reach your Pi at the same address in your network. There should be a setting nearby called "fix/static IP addresses" were you can tell your router to connect the IP with the MAC address of your Raspberry Pi. This step might require a bit of try-and-error depending on your router, sorry for that.
 5. Final step here is to set-up port-forwarding to make our Pi reachable from outside. This will be necessary later to secure the server with a SSL certificate and make the SEPIA client work when you leave home. When you've found the router settings forward the port 20726 (default SEPIA port, can be changed) to the IP of your Raspberry Pi. Remember what you did here because we might want to return later ;-)
 
-#### Setting up Raspbian to run SEPIA
+### Setting up Raspbian to run SEPIA
 1. Remember your Raspberry Pi IP from the previous step? Good :-) If you don't you can try to use "raspberrypi.local" as address (this is the default RPi "hostname" and will point to the IP on most networks). We will use it now to connect to the RPi via SSH. To do this you'll need a SSH tool. UNIX systems like MacOS and Linux have one available out-of-the-box, Windows 10 seems to have one as well, but if you are running Windows I recommend to download [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html).
 2. Windows: Open Putty, type pi@[my-IP-I-remember] into the "Host Name" field (Port stays 22) and click "Open".  
 Mac/Linux: Open a terminal an type `ssh pi@[my-IP-I-remember]`.
@@ -66,13 +50,13 @@ Mac/Linux: Open a terminal an type `ssh pi@[my-IP-I-remember]`.
    * Since we need every bit of memory go to Advanced Options -> Memory Split and set the memory to 16MB (we don't have a display anyway ^^)
    * Finish and reboot
 6. Wait for the reboot then login to your Pi again via SSH (with your new password).
-7. We will install Java 8 now and a few additional packages. To make life easier there is a script in the SEPIA-Home bundle that will help you set up your environment. Download it to a temporary folder using wget:
+7. We will install Java now and a few additional packages. To make life easier there is a script in the SEPIA-Home bundle that will help you set up your environment. Download it to a temporary folder using wget:
 ```
 mkdir ~/tmp
 cd ~/tmp
 wget https://raw.githubusercontent.com/SEPIA-Framework/sepia-installation-and-setup/master/scripts/install-environment-raspbian.sh
 ```
-8. Run the script with `sh install-environment-raspbian.sh` and follow the required steps (you can skip the optional ones). Make sure everything completes without errors especially the part with Java, SEPIA download and SEPIA extract.
+8. Run the script with `bash install-environment-raspbian.sh` and follow the required steps (you can skip the optional ones). Make sure everything completes without errors especially the part with Java, SEPIA download and SEPIA extract.
 9. Continue with step 3 (setup) of the [SEPIA quick start guide](https://github.com/SEPIA-Framework/sepia-installation-and-setup#quick-start). When you are done return here.
 10. Finally we take care that everything restarts properly when the Raspberry Pi boots up. To do that we add a cron-job:
 ```
@@ -86,9 +70,9 @@ We can add another cron-job (line below) that restarts the server every 2nd day 
 30 4 1-31/2 * * ~/SEPIA/cronjob.sh;
 ```
 
-If everything worked out well you should have your own SEPIA Server now, reachable from within your private network (or everywhere via Ngrok if you followed the "next steps" part in the custom-bundle guide as well) :smiley: :robot: 
+If everything worked out well you should have your own SEPIA Server now, reachable from within your private network :smiley: :robot: 
 
-... to be continued (with a tutorial on how to set up NGINX, Let's Encrypt and Duck-DNS to get a full-fledged SEPIA web-server with SSL)
+There is another tutorial on how to [set up NGINX, Let's Encrypt and Duck-DNS](https://github.com/SEPIA-Framework/sepia-docs/wiki/SSL-for-your-Server) to get a full-fledged SEPIA web-server with SSL)
 
 ## Services
 
