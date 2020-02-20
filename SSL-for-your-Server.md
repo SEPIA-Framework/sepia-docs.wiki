@@ -1,18 +1,27 @@
-# Troubles with Microphone or Server Access
+# What is SSL / TLS and why do I need it?
 
-Modern browsers consider websites/web-apps without proper SSL certificate (no HTTPS) "insecure" and will block access to certain features like microphone, GPS and notifications. In addition any secure website will block access to insecure URLs (HTTP, WS, ...) which can be tricky to handle when your SEPIA servers run in your local private network without SSL protection.  
+Transport Layer Security (TLS) better known under its old name Secure Sockets Layer (SSL) is a cryptographic protocol created to provide secure communication over a computer network. This means it takes care that the data you transfer from one device to another is not readable as clear text for any attacker.  
+As soon as you open your server to the public (e.g. to access SEPIA on the go on your mobile) you should definitely use encryption, but there is another reason to use it, even if you stay in your local network.
 
-## Quick Fixes (for local private networks)
+## Troubles with Microphone or Server Access
 
-There is one exception to the rule described above: The local addresses `http://localhost` and `http://127.0.0.1` are considered "secure" because they belong to the same machine that runs the website/web-app and the browser. This means you have 2 possible quick-fixes for this issue:
-* If you just need a secure client host it directly on the machine that runs the browser
-* If you need a secure client that connects to insecure local servers [run a reverse-proxy](https://github.com/SEPIA-Framework/sepia-docs/wiki/Reverse-Proxy-Setup) and define local URLs for all your servers (this can later be used for self-signed SSL certificates or a "real" solution as described below)
+Modern browsers consider websites/web-apps without proper SSL certificate (no HTTPS) as "insecure" and will block access to certain features like microphone, GPS and notifications. In addition any secure website will block access to insecure URLs (HTTP, WS, ...) which can be tricky to handle when your SEPIA servers run in your local private network without SSL protection.  
+
+### Possible quick fixes for browser issues
+
+The "insecure origin" rule described above has one exception: The local addresses `http://localhost` and `http://127.0.0.1` are considered "secure" because they belong to the same machine that runs the website/web-app and the browser. This means:
+
+* If you just need a secure client you can host the client data directly on the machine that runs the browser (there are browser plugins like '200 OK' and a million other ways to do this).
+* If your client needs to connect to other insecure local servers [run a reverse-proxy](https://github.com/SEPIA-Framework/sepia-docs/wiki/Reverse-Proxy-Setup) and define local URLs for all your servers (this can later be used for self-signed SSL certificates or a "real" solution as described below). 
   
-Some browsers might also allow you to define certain origins as secure. Check [this guide](https://github.com/SEPIA-Framework/sepia-docs/wiki/Set-up-web-browser-to-treat-your-local-IP-as-secure-origin) for more info.
+Some browsers might also allow you to define certain origins as secure. 
+* Check [this guide](https://github.com/SEPIA-Framework/sepia-docs/wiki/Set-up-web-browser-to-treat-your-local-IP-as-secure-origin) for more info.
   
-To-do: Add Tutorials
+The recommended way (besides the professional solution below) is to use self-signed certificates on your SEPIA-Home server via NGINX:
+* Linux: Open your SEPIA-Home folder (~/SEPIA) and run `bash setup-nginx.sh`. Install NGINX if not done already, then use the option "self-signed SSL" and follow the instructions.
+Self-signed certificates will work perfectly fine but your browser and some clients like Android apps may complain that they are insecure because they are not signed by some official authority. The browser will allow you to use them anyway if you click on ignore ;-)
 
-# Securing your server
+# Securing your server (professionally)
 
 To make your server available to the outside world you need a domain and a SSL certificate. Here you will find some ideas and support to get started. Also make sure that you have setup your network router with port-forwarding as described here: [[router port-forwarding|Installation#interlude-setting-up-your-router]].
 
