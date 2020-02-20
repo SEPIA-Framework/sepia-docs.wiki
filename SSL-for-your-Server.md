@@ -17,7 +17,7 @@ The "insecure origin" rule described above has one exception: The local addresse
 Some browsers might also allow you to define certain origins as secure. 
 * Check [this guide](https://github.com/SEPIA-Framework/sepia-docs/wiki/Set-up-web-browser-to-treat-your-local-IP-as-secure-origin) for more info.
   
-The recommended way (besides the professional solution below) is to use self-signed certificates on your SEPIA-Home server via NGINX:
+The **recommended way (besides the professional solution below)** is to use self-signed certificates on your SEPIA-Home server via NGINX:
 * Linux: Open your SEPIA-Home folder (~/SEPIA) and run `bash setup-nginx.sh`. Install NGINX if not done already, then use the option "self-signed SSL" and follow the instructions.
 Self-signed certificates will work perfectly fine but your browser and some clients like Android apps may complain that they are insecure because they are not signed by some official authority. The browser will allow you to use them anyway if you click on ignore ;-)
 
