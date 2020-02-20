@@ -1,7 +1,7 @@
 # The problem
 
 Over the last years web browsers like Chrome and Firefox have **restricted** more and more browser **features** to be used only with so called **"secure origin"** which means the website has to have a valid SSL certificate and must start with `https`. This applies for example to the use of the **microphone** and location tracking.  
-In general this decision is to be welcomed but it can be quite frustrating for self-hosted frameworks like SEPIA because these restrictions apply even when everything is located in your own private network. While the whole framework can be configured to use officially signed SSL certificates (e.g. by Let's Encrypt) it usually takes a lot more effort to set them up and is not very practical if you are still testing or developing.  
+In general this decision is to be welcomed but it can be quite frustrating for self-hosted frameworks like SEPIA because these restrictions apply even when everything is located in your own private network. While the whole framework can be [configured to use officially signed SSL certificates](https://github.com/SEPIA-Framework/sepia-docs/wiki/SSL-for-your-Server) (e.g. by Let's Encrypt) it usually takes a lot more effort to set them up and is not very practical if you are still testing or developing.  
 Fortunately some browsers **can be configured to always "trust" your local servers** by defining certain exceptions to the rule. Below you will find instructions on how to define these exceptions. 
 
 # Chrome/Chromium
