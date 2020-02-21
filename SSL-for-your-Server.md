@@ -23,7 +23,7 @@ Self-signed certificates will work perfectly fine but your browser and some clie
 
 # Securing your server (professionally)
 
-To make your server available to the outside world you need a domain and a SSL certificate. Here you will find some ideas and support to get started. Also make sure that you have setup your network router with port-forwarding as described here: [[router port-forwarding|Installation#interlude-setting-up-your-router]].
+To make your server available to the outside world you need a domain and a SSL certificate. Here you will find some ideas and support to get started. Also make sure that you have setup your network router with port-forwarding as described here: [[router port-forwarding|Network-Configurations#setting-up-your-router]].
 
 ## Prelude: Protecting against brute-force login attempts and DDoS attacks
 
