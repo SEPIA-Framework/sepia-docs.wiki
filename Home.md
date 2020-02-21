@@ -20,8 +20,9 @@ PLEASE NOTE: This site is still under construction, things might change or docs 
 * [[Adding global predefined custom sentences and answers|Adding-global-predefined-custom-sentences-and-answers]]
 
 ### Additional info:
+* [[Configuring your local network to run SEPIA|Network-Configurations]]
 * [[Setting up a reverse proxy|Reverse-Proxy-Setup]]
-* [[Set up web browser to treat your local server as secure origin|Set-up-web-browser-to-treat-your-local-IP-as-secure-origin]]
+* [[Setting up the web browser to treat your local server as secure origin|Set-up-web-browser-to-treat-your-local-IP-as-secure-origin]]
 
 ### Tutorials Blog:
 * [Hosting your own, private, virtual assistant](https://medium.com/sepia-framework/hosting-your-own-private-virtual-assistant-533b86553d63) - SEPIA-Home installation guide
