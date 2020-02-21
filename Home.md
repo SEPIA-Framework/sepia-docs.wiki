@@ -6,22 +6,24 @@ PLEASE NOTE: This site is still under construction, things might change or docs 
 * [Introduction to the framework](https://github.com/SEPIA-Framework/sepia-docs)
 * [[Requirements]]
 * [Download and quick-start](https://github.com/SEPIA-Framework/sepia-installation-and-setup)
-* [[Set up web browser to treat your local server as secure origin|Set-up-web-browser-to-treat-your-local-IP-as-secure-origin]]
 * [[Preparation of a Raspberry Pi with Raspian|Installation]]
 * [[Create new users and edit user-roles|Create-and-Edit-Users|]]
 
 ### Next steps:
 * [[Third-party services and (free) API keys|API-keys]]
-* [[Setting up a reverse proxy|Reverse-Proxy-Setup]]
 * [[Securing your server and opening it to the world|SSL for your Server]]
 * [[Setting up a smart home system|Smart-Home-Controls]]
 * _Coming soon: setting up private speech recognition system_
 
-### Customizing SEPIA
+### Customizing SEPIA:
 * [[Creating your own smart service (aka: skill or voice action)|Creating-your-own-smart-service-(aka:-skill-or-voice-action)]]
 * [[Adding global predefined custom sentences and answers|Adding-global-predefined-custom-sentences-and-answers]]
 
-### Tutorials (blogs):
+### Additional info:
+* [[Setting up a reverse proxy|Reverse-Proxy-Setup]]
+* [[Set up web browser to treat your local server as secure origin|Set-up-web-browser-to-treat-your-local-IP-as-secure-origin]]
+
+### Tutorials Blog:
 * [Hosting your own, private, virtual assistant](https://medium.com/sepia-framework/hosting-your-own-private-virtual-assistant-533b86553d63) - SEPIA-Home installation guide
 * [Control your Windows system remotely via voice](https://medium.com/sepia-framework/control-your-windows-system-remotely-via-voice-a1cc40b794) - SEPIA Mesh-Node + Teach-UI guide
 * [Talk to your smart home via SEPIA Open Assistant](https://medium.com/sepia-framework/talk-to-your-smart-home-via-sepia-open-assistant-a29b59777f3) - SEPIA Smart Home guide
