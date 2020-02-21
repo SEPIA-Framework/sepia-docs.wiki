@@ -29,7 +29,7 @@ dtoverlay=pi3-disable-bt
 
 ### Interlude: Getting your IP and setting up your router (optional)
 
-If you don't know how to find out the IP address of your Rasperry Pi please [see this guide about router configuration](../Network-Configurations#setting-up-your-router).
+If you don't know how to find out the IP address of your Rasperry Pi please [see this guide about router configuration](Network-Configurations#setting-up-your-router).
 
 ### Setting up Raspbian to run SEPIA
 1. Do you know the IP of your Raspberry Pi? Good :-) If you don't you can try to use `raspberrypi.local` as address (this is the default RPi "hostname" and will point to the IP on most networks). We will use it now to connect to the RPi via SSH. To do this you'll need a SSH tool. UNIX systems like MacOS and Linux have one available out-of-the-box, Windows 10 seems to have one as well, but if you are running Windows I recommend to download [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html).
