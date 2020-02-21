@@ -45,15 +45,17 @@ The Advantage of using DuckDNS is that you can do a DNS challenge to prove your 
 * Open the `~/SEPIA/letsencrypt` folder and start the `run-certbot-duckdns.sh` script
 * Enter a valid E-mail address to get important updates from Let's Encrypt (e.g. when to renew your certificate)
 * If you see no critical errors you should find your new SSL certificate at `~/SEPIA/letsencrypt/config/[your-domain-name]/...`
-* Continue with step 2a if you use the [SEPIA reverse-proxy](https://github.com/SEPIA-Framework/sepia-reverse-proxy) or 2b if you use Nginx
+* Continue with step 2a if you use the [SEPIA reverse-proxy](https://github.com/SEPIA-Framework/sepia-reverse-proxy) or 2b if you use NGINX
 
 ### 2a) Setup the SEPIA reverse-proxy to use your SSL certificate
 * Run `~/SEPIA/letsencrypt/copy-cert-to-keystore.sh` to convert the Let's Encrypt certificate to Java-compatible version
 * Make sure your proxy settings are pointing to the correct SSL files (see properties file of SEPIA-Proxy) and run the proxy with SSL support
 
-### 2b) Setup Nginx to use your SSL certificate
+### 2b) Setup NGINX to use your SSL certificate (recommended)
 * Run `~/SEPIA/setup-nginx.sh`
-* Check the config-file created during setup to make sure everything worked as advertised. The script should've restarted Nginx as well for you.
+* Select 1 to install NGINX if not already done
+* Select 3 to 'Set up NGINX with Let's Encrypt SSL certificate'
+* For experienced users: Check the config-file created during setup to make sure everything worked as advertised. The script should've restarted NGINX as well for you.
 
 ### Finalize
 * Restart your SEPIA-Home server to activate the DuckDNS worker that will keep your new DuckDNS domain in sync with your network's IP address
