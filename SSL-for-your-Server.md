@@ -51,7 +51,7 @@ The Advantage of using DuckDNS is that you can do a DNS challenge to prove your 
 * Run `~/SEPIA/letsencrypt/copy-cert-to-keystore.sh` to convert the Let's Encrypt certificate to Java-compatible version
 * Make sure your proxy settings are pointing to the correct SSL files (see properties file of SEPIA-Proxy) and run the proxy with SSL support
 
-### 2b) Setup NGINX to use your SSL certificate (recommended)
+### 2b) Setup NGINX to use your SSL certificate (recommended for long-running servers)
 * Run `~/SEPIA/setup-nginx.sh`
 * Select 1 to install NGINX if not already done
 * Select 3 to 'Set up NGINX with Let's Encrypt SSL certificate'
