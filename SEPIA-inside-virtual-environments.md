@@ -2,6 +2,10 @@
 
 When running SEPIA-Home inside a Docker container there are a few things you need to take care of to make the system stable and to make data persistent.
 
+## Get your container
+
+You can pull pre-built containers from Docker Hub: https://hub.docker.com/repository/docker/sepia/home
+
 ## Set up your host system properly
 
 The Docker container will inherit certain properties of your host system (the machine running Docker). One of these properties is about virtual memory (mmap counts) and is important for the Elasticsearch database used by SEPIA.  
