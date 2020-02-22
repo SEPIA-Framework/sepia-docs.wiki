@@ -23,6 +23,7 @@ PLEASE NOTE: This site is still under construction, things might change or docs 
 * [[Configuring your local network to run SEPIA|Network-Configurations]]
 * [[Setting up a reverse proxy|Reverse-Proxy-Setup]]
 * [[Setting up the web browser to treat your local server as secure origin|Set-up-web-browser-to-treat-your-local-IP-as-secure-origin]]
+* [[Running SEPIA as Docker container or inside a VM|SEPIA-inside-virtual-environments]]
 
 ### Tutorials Blog:
 * [Hosting your own, private, virtual assistant](https://medium.com/sepia-framework/hosting-your-own-private-virtual-assistant-533b86553d63) - SEPIA-Home installation guide
