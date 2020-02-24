@@ -13,18 +13,32 @@ Usually you would set `sudo sysctl -w vm.max_map_count=262144` in your Linux sys
   
 On some systems like Windows and Mac you probably need to enter the virtual machine first that runs the Docker engine. Try one of these commands:
 * Windows / Docker Toolbox: `docker-machine ssh`
+* Windows / Docker Desktop (MobyLinuxVM): check `sysctl vm.max_map_count` inside your container, it might already be OK. If not use the `docker run --privileged` flag to start your container or check the [docker deamon config file](https://docs.docker.com/engine/reference/commandline/dockerd/#/daemon-configuration-file) (untested).
 * Mac (xhyve virtual machine): `screen ~/Library/Containers/com.docker.docker/Data/vms/0/tty`
 
 Inside this machine enter `sudo sysctl -w vm.max_map_count=262144`.
 
 ## Create a shared volume
 
-Your SEPIA-Home installation needs to have a place to store data persistently. The most comfortable solution is to create an EMPTY(!) Docker volume in advance and add this to your run script. This way the Docker container will itself copy over all necessary data to the empty volume on start. Here is how this works (Linux, may or may not require `sudo`):
+Your SEPIA-Home installation needs to have a place to store data persistently. The most comfortable solution is to create an EMPTY(!) Docker volume in advance and add this to your run script. This way the Docker container will **automatically copy over all necessary data** to the empty volume on start. Here is how this works.
+
+### Linux
+May or may not require `sudo`:
 ```
 SEPIA_SHARE=/home/[my-user]/sepia-home-share && mkdir -p $SEPIA_SHARE"
 docker volume create --opt type=none --opt device=$SEPIA_SHARE --opt o=bind sepia-home-share"`
 ```
-On Windows you might need to do some additional configuration via the 'shared drives' configuration of the Docker settings. Maybe there is something similar for Mac (not tested yet).
+
+### Windows
+The easiest way (Docker Desktop):
+```
+docker volume create sepia-home-share
+```
+**The drawback:** This will create a volume inside your Docker VM (MobyLinuxVM) which is hard to manage if you want to backup your SEPIA data. It will be shared with other containers though.  
+
+### Alternative (any system)
+Use [docker cp](https://docs.docker.com/engine/reference/commandline/cp/) to copy the SEPIA folder from your container to your host system and then use the '-v' option with the path to your folder instead of the volume name.  
+In Windows you might need to do some additional configuration via the 'shared drives' page of the Docker settings.
 
 ## Run SEPIA-Home setup on first start
 
