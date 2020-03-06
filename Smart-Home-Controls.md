@@ -69,11 +69,11 @@ If you don't know, go with the groups. For example: Create a lamp group for each
 ```
 Group gLR_Light	"Dimmable Light Living Room [%s]"	<light>	["sepia-type=light", "sepia-room=livingroom"]
 ```
-Tags and possible values (SEPIA-Home v2.3.0 (bold) and in v2.4.0 (normal)):  
+Tags and possible values (SEPIA-Home v2.4.1):  
   
 sepia-type
-* **light**
-* **heater**
+* light
+* heater
 * tv
 * music_player
 * fridge
@@ -82,24 +82,25 @@ sepia-type
 * roller_shutter
 * power_outlet
 * sensor
-* **device**
+* device
 * other
 * hidden
 
 sepia-room
-* **livingroom**
+* livingroom
 * diningroom
-* **kitchen**
-* **bedroom**
-* **bath**
-* **study**
+* kitchen
+* bedroom
+* bath
+* study
 * office
 * childsroom
-* **garage**
+* garage
 * basement
 * garden
-* **shack**
+* shack
 * hallway
+* sunroom
 * other
 * unassigned
 
