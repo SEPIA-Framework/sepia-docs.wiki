@@ -52,12 +52,13 @@ Replace `[my-example-com]` (e.g. 'sepia.example.com') and `[my-sepia-ip]` (e.g. 
 
 ## [Apache HTTP server](https://httpd.apache.org/docs/2.4/howto/reverse_proxy.html) example setup for SEPIA
 
-Many thanks to 'klausw' [from the FHEM forum](https://forum.fhem.de/index.php/topic,102000.msg1010780.html#msg1010780).  
+Many thanks to 'klausw' [from the FHEM forum](https://forum.fhem.de/index.php/topic,102000.msg1010780.html#msg1010780) and [Praevision](https://github.com/Praevision).  
 Create a new file at `/etc/apache2/sites-available/sepia.conf` (Linux default folder) and add the following content:
 
 ```
 Define LOCATION sepia
 Define HOST localhost
+Define DOMAIN sepia.example.com
 
 ProxyPass /${LOCATION}/assist/ http://${HOST}:20721/
 ProxyPass /${LOCATION}/teach/ http://${HOST}:20722/
@@ -70,8 +71,13 @@ ProxyPass /${LOCATION}/teach/ http://${HOST}:20722/
   RewriteCond %{HTTP:CONNECTION} Upgrade$ [NC]
   RewriteRule /messages/(.*) ws://${HOST}:20723/messages/$1 [P]
 </Location>
+
+# SSL (optional)
+Include /etc/letsencrypt/options-ssl-apache.conf
+SSLCertificateFile /etc/letsencrypt/live/${DOMAIN}/fullchain.pem
+SSLCertificateKeyFile /etc/letsencrypt/live/${DOMAIN}/privkey.pem
 ```
-Adjust the line `Define HOST localhost` according to the IP address of your SEPIA server(s) if the Apache proxy is not running on the same machine. Then load the new settings and restart your Apache web-server:
+Adjust the line `Define HOST localhost` according to the IP address of your SEPIA server(s) if the Apache proxy is not running on the same machine. `DOMAIN` and path to certificates are just examples, make sure to fill in your data or remove the entries to skip SSL. Finally load the new settings and restart your Apache web-server:
 ```
 sudo a2enmod proxy proxy_http
 sudo a2enmod proxy_wstunnel
