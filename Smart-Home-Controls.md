@@ -8,6 +8,10 @@ SEPIA can use different smart home systems (often called HUBs in this document) 
   - [Setup via Paper UI](#option-a-if-you-create-items-via-paper-ui)
   - [Manual entry of SEPIA tags: device, room, etc.](#option-b-if-you-create-items-via-items-file-credits-to-mtothekay)
 - [Tutorial: FHEM](#tutorial-fhem)
+- [Tutorial: SEPIA Internal HUB](#tutorial-sepia-internal-multi-hub)
+  - [Combining FHEM and openHAB](#combining-fhem-and-openhab)
+  - [MQTT setup for e.g. Node-RED](#using-the-mqtt-interface-for-node-red#)
+  - [ioBroker setup](#using-the-iobroker-interface)
 - [Testing](#testing)
 
 # Quick setup
@@ -178,6 +182,22 @@ SEPIA can use FHEM to control numerous smart home devices out-of-the-box after y
 ### Registration of SEPIA and tweaking devices
 SEPIA will recognize some items automatically depending on the attributes set in FHEM but you can easily configure each one via the SEPIA Control-HUB. Simply follow the steps mentioned in the [previous section](https://github.com/SEPIA-Framework/sepia-docs/wiki/Smart-Home-Controls#configuration-of-devices) to load device-cards. Before you can change the item configuration make sure to press the **register SEPIA** button (this will create SEPIA attributes on the FHEM server). Item configuration changes are sent to the FHEM server directly **BUT** will only be stored permanently in your FHEM HUB after you've pressed the ['save config' button of FHEM](https://wiki.fhem.de/wiki/Configuration) (this might be different for non-default FHEM setups).  
 To check if an item is configured correctly and responses to the SEPIA interface you can use the 'toggle' button on the top right of each device-card.
+
+# Tutorial: SEPIA Internal Multi-HUB
+
+In the previous scenarios the external systems (FHEM, openHAB) will manage your devices and all SEPIA related configurations will be stored inside those HUBs. This is great but unfortunately its not possible for all supported systems and there might be scenarios where you want to access multiple different HUBs at the same time. For these situations you can use the SEPIA internal management system.
+
+## Combining FHEM and openHAB
+
+Coming soon.
+
+## Using the MQTT interface for Node-RED
+
+Coming soon.
+
+## Using the ioBroker interface
+
+Coming soon.
   
 # Testing
 
