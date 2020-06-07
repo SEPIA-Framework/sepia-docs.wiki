@@ -1,5 +1,13 @@
 SEPIA can use different smart home systems (often called HUBs in this document) to access and control smart home devices. Here you will find all the necessary info to connect SEPIA to one of these HUBs.
 
+### Overview
+- [Access to a Smart Home HUB](#access-to-a-smart-home-hub)
+- [User rights](#user-rights)
+- [Client/App settings](#additional-features-of-the-sepia-client)
+- [Tutorial: openHAB](#tutorial-openhab)
+- [Tutorial: FHEM](#tutorial-fhem)
+- [Testing](#testing)
+
 # Quick setup
 
 The quick setup roughly looks like this: 
