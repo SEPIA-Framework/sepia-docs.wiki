@@ -5,6 +5,7 @@ SEPIA can use different smart home systems (often called HUBs in this document) 
 - [User rights](#user-rights)
 - [Client/App settings](#additional-features-of-the-sepia-client)
 - [Tutorial: openHAB](#tutorial-openhab)
+  - [Manual entry of SEPIA tags: device, room, etc.](#option-b-if-you-create-items-via-items-file-credits-to-mtothekay)
 - [Tutorial: FHEM](#tutorial-fhem)
 - [Testing](#testing)
 
@@ -81,9 +82,12 @@ If you don't know, go with the groups. For example: Create a lamp group for each
 ```
 Group gLR_Light	"Dimmable Light Living Room [%s]"	<light>	["sepia-type=light", "sepia-room=livingroom"]
 ```
-Tags and possible values (SEPIA-Home v2.4.1):  
+Tags and possible values (SEPIA-Home v2.5.0):  
   
-sepia-type
+<details>
+<summary>sepia-type</summary>
+<br>
+
 * light
 * heater
 * tv
@@ -98,7 +102,12 @@ sepia-type
 * other
 * hidden
 
-sepia-room
+</details>
+
+<details>
+<summary>sepia-room</summary>
+<br>
+
 * livingroom
 * diningroom
 * kitchen
@@ -109,6 +118,8 @@ sepia-room
 * childsroom
 * garage
 * basement
+* terrace
+* balcony
 * garden
 * shack
 * hallway
@@ -116,10 +127,20 @@ sepia-room
 * other
 * unassigned
 
-sepia-room-index
+</details>
+
+<details>
+<summary>sepia-room-index</summary>
+<br>
+
 * 1, 20, 303, ...
 
-sepia-state-type
+</details>
+
+<details>
+<summary>sepia-state-type</summary>
+<br>
+
 * number_plain
 * number_percent
 * number_temperature_c
@@ -127,8 +148,15 @@ sepia-state-type
 * text_binary (e.g. ON/OFF or OPEN/CLOSED)
 * text_raw
 
-sepia-set-cmds (expert setting)
+</details>
+
+<details>
+<summary>sepia-set-cmds (expert setting)</summary>
+<br>
+
 * JSON as string, e.g.: `{"enable":"on", "disable":"off", "number":"pct <val>"}`
+
+</details>
 
 The SEPIA Control-HUB should show the correct values now if you press 'Get Devices'.  
   
