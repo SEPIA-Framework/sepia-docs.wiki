@@ -10,7 +10,7 @@ SEPIA can use different smart home systems (often called HUBs in this document) 
 - [Tutorial: FHEM](#tutorial-fhem)
 - [Tutorial: SEPIA Internal HUB](#tutorial-sepia-internal-multi-hub)
   - [Combining FHEM and openHAB](#combining-fhem-and-openhab)
-  - [MQTT setup for e.g. Node-RED](#using-the-mqtt-interface-for-node-red#)
+  - [MQTT setup for e.g. Node-RED](#using-the-mqtt-interface-for-example-with-node-red)
   - [ioBroker setup](#using-the-iobroker-interface)
 - [Testing](#testing)
 
@@ -191,7 +191,7 @@ In the previous scenarios the external systems (FHEM, openHAB) will manage your 
 
 Coming soon.
 
-## Using the MQTT interface for Node-RED
+## Using the MQTT interface for example with Node-RED
 
 Coming soon.
 
