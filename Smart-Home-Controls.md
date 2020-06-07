@@ -26,9 +26,10 @@ The quick setup roughly looks like this:
 To communicate with a smart home system (HUB) the SEPIA-Framework usually uses the REST interface of the HUB, so the first thing you need to do is to tell the [SEPIA Assist-Server](https://github.com/SEPIA-Framework/sepia-assist-server) where to find the HUB interface and what type of interface it is. This can be done via the [SEPIA Control-HUB (admin tools)](https://github.com/SEPIA-Framework/sepia-admin-tools/tree/master/admin-web-tools).  
   
 **SEPIA v2.5.0+:** Start the SEPIA Control-HUB and log in with your admin account then open the page 'Smart Home'. In the 'Smart Home HUB' section on top of the page select one of the supported systems. Systems like FHEM and openHAB can be accessed directly and for systems like ioBroker or a general MQTT interface you can use 'Internal (SEPIA)'. The **SEPIA internal interface will also allow you to combine multiple different instances** of FHEM or openHAB. Enter the URL of your Smart Home HUB (see individual sections below for more details) in the 'Server' field and press 'Write HUB info'. This will store the data in the settings file of your SEPIA server and will trigger a server restart as well. If you need to enter authentication info for non-internal HUBs please follow the description below about `smarthome_hub_auth_type` and `smarthome_hub_auth_data`.  
-  
-Two examples:  
-![Smart Home Setup A](https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/setup_sh_system_a.png) ![Smart Home Setup B](https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/setup_sh_system_b.png)
+<p align="center">
+  <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/setup_sh_system_a.png" alt="Smart Home HUB Setup"/>
+<br><span>Example using FHEM as HUB</span>
+</p>
   
 **Older versions:** Go to the 'Core Settings' page in the SEPIA Control-HUB and load the persistent Assist-Server settings by pressing the "get" button at the top (the same settings can be found in your installation folder, usually: `~/SEPIA/sepia-assist-server/Xtensions/assist.custom.properties`). Look for the entrys: `smarthome_hub_host` and `smarthome_hub_name` and fill in the sever URL (including the port) and smart home HUB brand ('openhab', 'fhem', 'test', ...), e.g.:  
 ```
