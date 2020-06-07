@@ -8,11 +8,11 @@ Look for the config file "assist.*.properties" (usually "custom" when you are us
 
 ### Weather - Common
 
-The new weather service in SEPIA v2.5.0 does not require an API key (at the moment) BUT some parts of the service require geo-search, e.g. when you say "New York" the geo-coder has to find the corresponding GPS location. This currently still requires a "Google Maps" API key (working on alternatives).
+The new weather service in SEPIA v2.5.0 does **not require an API key** (at the moment) BUT some parts of the service require geo-search, e.g. when you say "New York" the geo-coder has to find the corresponding GPS location. This currently still requires a "Google Maps" API key (working on alternatives).
 
 ### Forecast.io/DarkSky
 
-**Info:** Currently the default weather service in SEPIA.  
+**Info:** The pre v2.5.0 weather service in SEPIA. It has been bought by Apple will be unavailable for developers soon :-(  
 **Get key:** https://darksky.net/dev/register - 1000 calls per day free  
 **Value in config file:**  
 `forecast_io_key=...`  
