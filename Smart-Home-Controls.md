@@ -185,7 +185,26 @@ To check if an item is configured correctly and responses to the SEPIA interface
 
 # Tutorial: SEPIA Internal Multi-HUB
 
-In the previous scenarios the external systems (FHEM, openHAB) will manage your devices and all SEPIA related configurations will be stored inside those HUBs. This is great but unfortunately its not possible for all supported systems and there might be scenarios where you want to access multiple different HUBs at the same time. For these situations you can use the SEPIA internal management system.
+In the previous scenarios the external systems (FHEM, openHAB) will manage your devices and all SEPIA related configurations will be stored inside those HUBs. This is great but unfortunately its not possible for all supported systems and there might be scenarios where you want to access multiple different HUBs at the same time. For these situations you can use the SEPIA internal management system that will store custom devices in SEPIA's own database.
+  
+It is important to understand the pros and cons of this setup so here is a little summary:
+* **Pro:** Connect to devices/HUBs/systems that do not offer all the necessary interfaces or have no state management
+* **Pro:** Granular control over the devices and settings
+* **Pro:** Efficient access and less overhead since only those devices that are really in use will be loaded
+* **Pro:** Mix devices of different systems or multiple instances of the same system
+* **Pro**: New interfaces can be very simple (think of basic HTTP calls) and can be added quickly
+* _Con_: Setup is a bit more complicated and time consuming, especially if you want to control many devices
+* _Con_: If you change the settings of the external HUB you probably need to adjust SEPIA settings as well
+
+To setup the internal HUB choose "Internal (SEPIA)" as system in the drop-down field and enter an arbitrary value for "Server", e.g. "internal" (this is required because the server expects a non-null value). It should look like this:
+<p align="center">
+  <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/setup_sh_system_b.png" alt="Smart Home HUB Setup"/>
+<br><span>Setup for SEPIA's internal HUB</span>
+</p> 
+
+Press "Write HUB Info" to store the new configuration and wait a few seconds until the server reloads (soft restart).  
+  
+Since the internal HUB does not know any interfaces or devices yet we need to add them one by one. 
 
 ## Combining FHEM and openHAB
 
