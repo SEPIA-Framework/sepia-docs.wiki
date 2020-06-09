@@ -196,7 +196,7 @@ It is important to understand the pros and cons of this setup so here is a littl
 * _Con_: Setup is a bit more complicated and time consuming, especially if you want to control many devices
 * _Con_: If you change the settings of the external HUB you probably need to adjust SEPIA settings as well
 
-To setup the internal HUB choose "Internal (SEPIA)" as system in the drop-down field and enter an arbitrary value for "Server", e.g. "internal" (this is required because the server expects a non-null value). It should look like this:
+To setup the internal HUB choose "Internal (SEPIA)" as system in the drop-down field and enter an arbitrary value for "Server", e.g. "internal" (this is required because the server expects a non-null value). It should look like this:  
 <p align="center">
   <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/setup_sh_system_b.png" alt="Smart Home HUB Setup"/>
 <br><span>Setup for SEPIA's internal HUB</span>
@@ -204,7 +204,17 @@ To setup the internal HUB choose "Internal (SEPIA)" as system in the drop-down f
 
 Press "Write HUB Info" to store the new configuration and wait a few seconds until the server reloads (soft restart).  
   
-Since the internal HUB does not know any interfaces or devices yet we need to add them one by one. 
+Since the internal HUB does not know any interfaces or devices yet we need to add them one by one. First we create a new, blank device card by pressing the button "Create Device":  
+<p align="center">
+  <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/create_new_device.png" alt="Create Smart Home Device"/>
+<br><span>Blank device card</span>
+</p> 
+
+Now we need to do the following things to connect this "virtual" device to a real one:
+* Choose a **name** for the device by pressing the little pen button next to "New Item". The name should not include the device type or room, but rather a reference that distinguishes it from other devices of the same type and room. For example "Ambient" or positions like "Left" and "Top" can be good names for a light. Numbers work well too and can be combined with other tags, e.g. "Top (1)".
+* Choose the device **'Type'**. This will define the way how you interact with the device later. For example a 'light' will be triggered by the sentence "switch on the light in the living-room". If your device does not fit to any given type you can always choose 'device' and use sentences like "Switch on device [name]".
+* Choose the **'Room'** the device will be in and optionally add an index number. For example 'Bath' and '2'. You can use the value 'Other' in combination with the index for sentences like "Lights in room 202".
+* _To be continued ..._
 
 ## Combining FHEM and openHAB
 
