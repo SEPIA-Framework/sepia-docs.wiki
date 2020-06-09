@@ -14,6 +14,7 @@ PLEASE NOTE: This site is still under construction, things might change or docs 
 * [[Securing your server and opening it to the world|SSL for your Server]]
 * [[Setting up a smart home system|Smart-Home-Controls]]
 * _Coming soon: setting up private speech recognition system_
+* [[Updating SEPIA Home Server|Update-SEPIA]]
 
 ### Customizing SEPIA:
 * [[Creating your own smart service (aka: skill or voice action)|Creating-your-own-smart-service-(aka:-skill-or-voice-action)]]
