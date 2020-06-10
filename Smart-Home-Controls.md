@@ -9,9 +9,9 @@ SEPIA can use different smart home systems (often called HUBs in this document) 
   - [Manual entry of SEPIA tags: device, room, etc.](#option-b-if-you-create-items-via-items-file-credits-to-mtothekay)
 - [Tutorial: FHEM](#tutorial-fhem)
 - [Tutorial: SEPIA Internal HUB](#tutorial-sepia-internal-multi-hub)
-  - [Combining FHEM and openHAB](#combining-fhem-and-openhab)
-  - [MQTT setup for e.g. Node-RED](#using-the-mqtt-interface-for-example-with-node-red)
-  - [ioBroker setup](#using-the-iobroker-interface)
+  - [Setting up FHEM and openHAB interfaces](#setting-up-fhem-and-openhab-interfaces)
+  - [Setting up MQTT for e.g. Node-RED](#using-the-mqtt-interface-for-example-with-node-red)
+  - [Setting up ioBroker](#using-the-iobroker-interface)
 - [Testing](#testing)
 
 # Quick setup
@@ -211,12 +211,13 @@ Since the internal HUB does not know any interfaces or devices yet we need to ad
 </p> 
 
 Now we need to do the following things to connect this "virtual" device to a real one:
-* Choose a **name** for the device by pressing the little pen button next to "New Item". The name should not include the device type or room, but rather a reference that distinguishes it from other devices of the same type and room. For example "Ambient" or positions like "Left" and "Top" can be good names for a light. Numbers work well too and can be combined with other tags, e.g. "Top (1)".
+* Choose a **name** for the device by pressing the little pen button next to "New Item". The name should be something that **distinguishes it from** other devices of the **same type and room**. For example "Ambient" or positions like "Left" and "Top" can be good names for a light. Numbers work well too and can be combined with other tags, e.g. "Top (1)".
 * Choose the device **'Type'**. This will define the way how you interact with the device later. For example a 'light' will be triggered by the sentence "switch on the light in the living-room". If your device does not fit to any given type you can always choose 'device' and use sentences like "Switch on device [name]".
 * Choose the **'Room'** the device will be in and optionally add an index number. For example 'Bath' and '2'. You can use the value 'Other' in combination with the index for sentences like "Lights in room 202".
-* _To be continued ..._
+* Press the floppy button on the top right to **store** the current device configuration in the SEPIA database before you continue.
+* The next step is to create the **'Interface'** that will connect to your devices. Continue with one of the examples below to use for example FHEM, openHAB, MQTT or ioBroker.
 
-## Combining FHEM and openHAB
+## Setting up FHEM and openHAB Interfaces
 
 Coming soon.
 
