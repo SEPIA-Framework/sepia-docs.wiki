@@ -226,9 +226,13 @@ In your newly created device card (previous step) go to the field **'Interface'*
 <br><span>Example interfaces for openHAB (left) and FHEM (right)</span>
 </p> 
 
-If the server access is protected by a password (e.g. via reverse proxy) you can use the fields 'Auth. Type' and 'Auth. Data' to enter data for **[Basic Authentication](https://en.wikipedia.org/wiki/Basic_access_authentication)** (type: Basic, data: base64 encoding of 'username:password').  
+Choose what you like as name, just make sure that each interface gets a unique one or it will be overwritten! If the server access is protected by a password (e.g. via reverse proxy) you can use the fields 'Auth. Type' and 'Auth. Data' to enter data for **[Basic Authentication](https://en.wikipedia.org/wiki/Basic_access_authentication)** (type: Basic, data: Base64 encoding of 'username:password').  
+  
+Each time you add a new interface the server will store the data and the UI will try to update your **'Interface'** selector field. If (for any reason) this did not happen just quickly reload the devices via the 'Get Devices' selector. 
+  
+The final step is to find the **'Internal Device Id'** of the devices we want to connect. This is usually the unique ID given to a device by the external HUB and used to read or write data/state changes.
 
-Each time you add a new interface the server will store the data and the UI will try to update your **'Interface'** selector field. If (for any reason) this did not happen just quickly reload the devices via the 'Get Devices' selector.
+_To be continued ..._
 
 ## Using the MQTT interface for example with Node-RED
 
