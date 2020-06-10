@@ -9,7 +9,7 @@ SEPIA can use different smart home systems (often called HUBs in this document) 
   - [Manual entry of SEPIA tags: device, room, etc.](#option-b-if-you-create-items-via-items-file-credits-to-mtothekay)
 - [Tutorial: FHEM](#tutorial-fhem)
 - [Tutorial: SEPIA Internal HUB](#tutorial-sepia-internal-multi-hub)
-  - [Setting up FHEM and openHAB interfaces](#setting-up-fhem-and-openhab-interfaces)
+  - [Setting up FHEM and openHAB interfaces](#using-fhem-and-openhab-interfaces)
   - [Setting up MQTT for e.g. Node-RED](#using-the-mqtt-interface-for-example-with-node-red)
   - [Setting up ioBroker](#using-the-iobroker-interface)
 - [Testing](#testing)
@@ -215,11 +215,20 @@ Now we need to do the following things to connect this "virtual" device to a rea
 * Choose the device **'Type'**. This will define the way how you interact with the device later. For example a 'light' will be triggered by the sentence "switch on the light in the living-room". If your device does not fit to any given type you can always choose 'device' and use sentences like "Switch on device [name]".
 * Choose the **'Room'** the device will be in and optionally add an index number. For example 'Bath' and '2'. You can use the value 'Other' in combination with the index for sentences like "Lights in room 202".
 * Press the floppy button on the top right to **store** the current device configuration in the SEPIA database before you continue.
-* The next step is to create the **'Interface'** that will connect to your devices. Continue with one of the examples below to use for example FHEM, openHAB, MQTT or ioBroker.
+* The next step is to create the **'Interface'** that will connect SEPIA to your devices and then select the **'Int. Device Id'** (Int. = Internal) of a specific device accessible via the same interface. Continue with one of the examples below to use for example FHEM, openHAB, MQTT or ioBroker.
 
-## Setting up FHEM and openHAB Interfaces
+## Using FHEM and openHAB Interfaces
 
-Coming soon.
+In your newly created device card (previous step) go to the field **'Interface'**, choose '-NEW-' and press the little pen button at the right to create a new interface. You will see the blank interface editor. For FHEM and openHAB the setup is basically identical to what was described in the FHEM and openHAB section above just this time we will store each interface as separate object in the SEPIA database and use them at the same time. Here are two examples, feel free to add as many interfaces as you want if you use more than one server:
+
+<p align="center">
+  <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/openhab_sample_interface.png" alt="Create Smart Home Device"/> <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/fhem_sample_interface.png" alt="Create Smart Home Device"/>
+<br><span>Example interfaces for openHAB (left) and FHEM (right)</span>
+</p> 
+
+If the server access is protected by a password (e.g. via reverse proxy) you can use the fields 'Auth. Type' and 'Auth. Data' to enter data for **[Basic Authentication](https://en.wikipedia.org/wiki/Basic_access_authentication)** (type: Basic, data: base64 encoding of 'username:password').  
+
+Each time you add a new interface the server will store the data and the UI will try to update your **'Interface'** selector field. If (for any reason) this did not happen just quickly reload the devices via the 'Get Devices' selector.
 
 ## Using the MQTT interface for example with Node-RED
 
