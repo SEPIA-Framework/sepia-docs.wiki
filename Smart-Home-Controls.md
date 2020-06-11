@@ -222,7 +222,7 @@ Now we need to do the following things to connect this "virtual" device to a rea
 In your newly created device card (previous step) go to the field **'Interface'**, choose '-NEW-' and press the little pen button at the right to create a new interface. You will see the blank interface editor. For FHEM and openHAB the setup is basically identical to what was described in the FHEM and openHAB section above just this time we will store each interface as separate object in the SEPIA database and use them at the same time. Here are two examples, feel free to add as many interfaces as you want if you use more than one server:
 
 <p align="center">
-  <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/openhab_sample_interface.png" alt="Create Smart Home Device"/> <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/fhem_sample_interface.png" alt="Create Smart Home Device"/>
+  <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/openhab_sample_interface.png" alt="openHAB interface example"/> <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/fhem_sample_interface.png" alt="FHEM interface example"/>
 <br><span>Example interfaces for openHAB (left) and FHEM (right)</span>
 </p> 
 
@@ -230,9 +230,24 @@ Choose what you like as name, just make sure that each interface gets a unique o
   
 Each time you add a new interface the server will store the data and the UI will try to update your **'Interface'** selector field. If (for any reason) this did not happen just quickly reload the devices via the 'Get Devices' selector. 
   
-The final step is to find the **'Internal Device Id'** of the devices we want to connect. This is usually the unique ID given to a device by the external HUB and used to read or write data/state changes.
+The final step is to find the **'Internal Device Id'** of the devices we want to connect. This is usually the unique ID given to a device by the external HUB and used to read or write data/state changes. 
+For FHEM you can find it if you open your FHEM browser interface and navigate to the device you want to control. The ID should be given in the URL like this:
 
-_To be continued ..._
+<p align="center">
+  <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/fhem_device_id.png" alt="FHEM device ID"/>
+<br><span>How to find the 'internal device ID' in FHEM</span>
+</p> 
+
+For openHAB it is the "name" of the device. You can see it for example in the items section of the Paper UI:
+
+<p align="center">
+  <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/openhab_device_id.png" alt="openHAB device ID"/>
+<br><span>How to find the 'internal device ID' in openHAB</span>
+</p> 
+
+Copy this ID and paste it into your **'Int. Device Id'** field of the corresponding device card and you are done :smiley: . Your newly created "virtual" SEPIA smart home device should now be connected to the real device.
+
+To test the connection first reload all devices and check if the red floppy icon of your new device card has disappeared. If you can still see it that means SEPIA was not able to read data from the device. In this case you might want to check all your settings and eventually the log of your SEPIA Assist-Server for errors (~/SEPIA/sepia-assist-server/log.out). If there is no red floppy icon anymore you can use the toggle button next to the delete button (trash bin icon) to switch the device on and off.
 
 ## Using the MQTT interface for example with Node-RED
 
