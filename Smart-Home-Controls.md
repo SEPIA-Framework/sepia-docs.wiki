@@ -4,13 +4,10 @@ SEPIA can use different smart home systems (often called HUBs in this document) 
 - [Access to a Smart Home HUB](#access-to-a-smart-home-hub)
   - [User rights](#user-rights)
   - [Client/App settings](#additional-features-of-the-sepia-client)
-
 - [Tutorial: openHAB](#tutorial-openhab)
   - [Setup via Paper UI](#option-a-if-you-create-items-via-paper-ui)
   - [Manual entry of SEPIA tags: device, room, etc.](#option-b-if-you-create-items-via-items-file-credits-to-mtothekay)
-
 - [Tutorial: FHEM](#tutorial-fhem)
-
 - [Tutorial: SEPIA Internal HUB](#tutorial-sepia-internal-multi-hub)
   - [Setting up FHEM and openHAB interfaces](#using-fhem-and-openhab-interfaces)
     - [Adding new interfaces](#adding-new-interfaces)
@@ -19,7 +16,9 @@ SEPIA can use different smart home systems (often called HUBs in this document) 
     - [SEPIA MQTT Setup](#sepia-mqtt-setup)
     - [Node-RED Integration](#node-red-integration)
   - [Setting up ioBroker](#using-the-iobroker-interface)
-
+    - [Adding new interfaces](#adding-new-interfaces-1)
+    - [Finding the device ID](#finding-the-device-id-1)
+    - [Device card custom config](#device-custom-config)
 - [Testing](#testing)
 
 # Quick setup
@@ -224,6 +223,7 @@ Now we need to do the following things to connect this "virtual" device to a rea
 * Choose the **'Room'** the device will be in and optionally add an index number. For example 'Bath' and '2'. You can use the value 'Other' in combination with the index for sentences like "Lights in room 202".
 * Press the floppy button on the top right to **store** the current device configuration in the SEPIA database before you continue.
 * The next step is to create the **'Interface'** that will connect SEPIA to your devices and then select the **'Int. Device Id'** (Int. = Internal) of a specific device accessible via the same interface. Continue with one of the examples below to use for example FHEM, openHAB, MQTT or ioBroker.
+* Bonus: Check out the [custom config](#device-custom-config) section below for more info about **'Custom Config'** and **'State type'** field.
 
 ## Using FHEM and openHAB Interfaces
 
@@ -287,11 +287,65 @@ After you've created the interface you can edit your device card, select the int
 
 ### Node-RED Integration
 
-_to be continued ..._
+In Node-RED we first need to add a connection to the same MQTT broker that we used in SEPIA. This can be done via the `mqtt in` node. Here is a configuration that fits to the previous example:
+
+<p align="center">
+  <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/nodered_mqtt_device_setup.png" alt="Node-RED MQTT input node"/>
+<br><span>Node-RED example MQTT input node</span>
+</p> 
+
+As **Topic** we use the **FULL** path as described above and the output will be JSON object of the format: `{"state": "..value.."}`.
+
+For testing purposes we can look at the output of the MQTT node by connecting a debug node. If we then send requests to SEPIA, for example: "Switch on the ceiling light in the living-room", we should be able to see the following output in Node-RED:
+
+<p align="center">
+  <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/nodered_device_sample.png" alt="Node-RED example output"/>
+<br><span>Node-RED debug node example</span>
+</p> 
+
+Now it is up to you to make use of this information and connect your Node-RED logic and events :wink: 
 
 ## Using the ioBroker interface
 
-Coming soon.
+To connect SEPIA to ioBroker it is required to install the [Simple-API adapter](https://github.com/ioBroker/ioBroker.simple-api) for ioBroker first, since we will use the HTTP REST interface it creates. It is important to note that your **ioBroker PORT** and your **Simple-API PORT** **will be different**. Keep that in mind when you add the SEPIA interface (use the Simple-API port ;-) )
+
+### Adding new Interfaces
+
+If your Simple-API adapter is up and running adding the interface is pretty straight forward (see previous sections). Here is an example that includes (optional) authentication via username/password (as defined by ioBroker):
+
+<p align="center">
+  <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/iobroker_sample_interface.png" alt="ioBroker interface example"/>
+<br><span>Example interfaces for ioBroker Simple-API</span>
+</p> 
+
+### Finding the Device ID
+
+Finding the correct **'Int. Device Id'** for ioBroker can be a bit tricky sometimes ^^. In general you need to look out for writable states in the 'Objects' section. For a lamp this could be the 'level' entry for example:
+
+<p align="center">
+  <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/iobroker_device_id.png" alt="ioBroker device ID"/>
+<br><span>How to find the 'internal device ID' in ioBroker</span>
+</p> 
+
+If you're having trouble finding the right entry feel free to post a question in the [issues section](https://github.com/SEPIA-Framework/sepia-docs/issues) and we'll look for it together ;-)
+
+Here is the final result:
+
+<p align="center">
+  <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/iobroker_sample_card.png" alt="ioBroker device card example"/>
+<br><span>Example device card for ioBroker connections</span>
+</p> 
+
+### Device Custom Config
+
+You might have noticed that the example above shows an entry for the field **'Custom Config'**. SEPIA has a generalized set of states for switching devices 'on', 'off' or setting a state like '70%' or '20°C' based on the device card field **'State type'**. For HUBs like openHAB and FHEM these values will be converted into known state commands, but this might not always work since even devices of the same type sometimes require very different commands. In this case you can overwrite the default settings. Let's look at the example a bit more closely:
+
+<p align="center">
+  <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/device_card_custom_config.png" alt="device card custom config"/>
+<br><span>Example for the 'Custom Config' field</span>
+</p> 
+
+The default commands in SEPIA to enable (switch on/open/etc.) or disable (switch off/close/etc.) devices are `"enable":"on"` and `"disable":"off"`, but in our specific ioBroker example this will not work. Our device only accepts numbers and interprets them as percent. So we use "Custom Config" to overwrite them using "100" (%) for on and "0" (%) for "off". Any values in between will simply be numbers as well `"number":"<val>"` e.g. for sentences like "Set the lights to 50%". `<val>` here simply means "value" as given by the user (e.g. 50).
   
 # Testing
 
