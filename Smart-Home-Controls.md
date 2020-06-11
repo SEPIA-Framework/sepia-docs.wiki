@@ -349,4 +349,6 @@ The default commands in SEPIA to enable (switch on/open/etc.) or disable (switch
   
 # Testing
 
-If everything worked out fine open your SEPIA client, log-in with your new _smarthomeguest_ user and tell SEPIA something like `Turn on the lights` ... hopefully you will see some action :-)  
+The first step to see if your devices are integrated properly should always be to use the "toggle" button on the top right corner of every device card in your SEPIA Control HUB. This button will try to switch between the states "enable" and "disable" which can mean "on/off" or "open/close" etc..
+
+If everything worked out fine open your SEPIA client, log-in with your new _smarthomeguest_ user and tell SEPIA something like `Turn on the ceiling lights in the living room` or `set the heater in bathroom 2 to 21°C` ... and wait for SEPIA's reply :-)  
