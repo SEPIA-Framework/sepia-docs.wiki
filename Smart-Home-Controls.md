@@ -345,7 +345,7 @@ You might have noticed that the example above shows an entry for the field **'Cu
 <br><span>Example for the 'Custom Config' field</span>
 </p> 
 
-The default commands in SEPIA to enable (switch on/open/etc.) or disable (switch off/close/etc.) devices are `"enable":"on"` and `"disable":"off"`, but in our specific ioBroker example this will not work. Our device only accepts numbers and interprets them as percent. So we use "Custom Config" to overwrite them using "100" (%) for on and "0" (%) for "off". Any values in between will simply be numbers as well `"number":"<val>"` e.g. for sentences like "Set the lights to 50%". `<val>` here simply means "value" as given by the user (e.g. 50).
+The default commands in SEPIA to enable (switch on/open/etc.) or disable (switch off/close/etc.) devices are `"enable":"on"` and `"disable":"off"`, but in our specific ioBroker example this will not work. Our device only accepts numbers and interprets them as percentage. So we apply "Custom Config" to overwrite them using "100" (%) for on and "0" (%) for "off". Any values in between will simply be numbers as well `"number":"<val>"` e.g. for sentences like "Set the lights to 50%". `<val>` here simply means "value" as given by the user (e.g. 50).
   
 # Testing
 
