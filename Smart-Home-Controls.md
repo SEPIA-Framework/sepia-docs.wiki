@@ -2,16 +2,24 @@ SEPIA can use different smart home systems (often called HUBs in this document) 
 
 ### Overview
 - [Access to a Smart Home HUB](#access-to-a-smart-home-hub)
-- [User rights](#user-rights)
-- [Client/App settings](#additional-features-of-the-sepia-client)
+  - [User rights](#user-rights)
+  - [Client/App settings](#additional-features-of-the-sepia-client)
+
 - [Tutorial: openHAB](#tutorial-openhab)
   - [Setup via Paper UI](#option-a-if-you-create-items-via-paper-ui)
   - [Manual entry of SEPIA tags: device, room, etc.](#option-b-if-you-create-items-via-items-file-credits-to-mtothekay)
+
 - [Tutorial: FHEM](#tutorial-fhem)
+
 - [Tutorial: SEPIA Internal HUB](#tutorial-sepia-internal-multi-hub)
   - [Setting up FHEM and openHAB interfaces](#using-fhem-and-openhab-interfaces)
-  - [Setting up MQTT for e.g. Node-RED](#using-the-mqtt-interface-for-example-with-node-red)
+    - [Adding new interfaces](#adding-new-interfaces)
+    - [Finding the device ID](#finding-the-device-id)
+  - [Setting up MQTT for e.g. Node-RED](#using-the-mqtt-interface-together-with-node-red)
+    - [SEPIA MQTT Setup](#sepia-mqtt-setup)
+    - [Node-RED Integration](#node-red-integration)
   - [Setting up ioBroker](#using-the-iobroker-interface)
+
 - [Testing](#testing)
 
 # Quick setup
@@ -219,6 +227,8 @@ Now we need to do the following things to connect this "virtual" device to a rea
 
 ## Using FHEM and openHAB Interfaces
 
+### Adding new Interfaces
+
 In your newly created device card (previous step) go to the field **'Interface'**, choose '-NEW-' and press the little pen button at the right to create a new interface. You will see the blank interface editor. For FHEM and openHAB the setup is basically identical to what was described in the FHEM and openHAB section above just this time we will store each interface as separate object in the SEPIA database and use them at the same time. Here are two examples, feel free to add as many interfaces as you want if you use more than one server:
 
 <p align="center">
@@ -229,7 +239,9 @@ In your newly created device card (previous step) go to the field **'Interface'*
 Choose what you like as name, just make sure that each interface gets a unique one or it will be overwritten! If the server access is protected by a password (e.g. via reverse proxy) you can use the fields 'Auth. Type' and 'Auth. Data' to enter data for **[Basic Authentication](https://en.wikipedia.org/wiki/Basic_access_authentication)** (type: Basic, data: Base64 encoding of 'username:password').  
   
 Each time you add a new interface the server will store the data and the UI will try to update your **'Interface'** selector field. If (for any reason) this did not happen just quickly reload the devices via the 'Get Devices' selector. 
-  
+
+### Finding the Device ID
+
 The final step is to find the **'Internal Device Id'** of the devices we want to connect. This is usually the unique ID given to a device by the external HUB and used to read or write data/state changes. 
 For FHEM you can find it if you open your FHEM browser interface and navigate to the device you want to control. The ID should be given in the URL like this:
 
@@ -249,9 +261,33 @@ Copy this ID and paste it into your **'Int. Device Id'** field of the correspond
 
 To test the connection first reload all devices and check if the red floppy icon of your new device card has disappeared. If you can still see it that means SEPIA was not able to read data from the device. In this case you might want to check all your settings and eventually the log of your SEPIA Assist-Server for errors (~/SEPIA/sepia-assist-server/log.out). If there is no red floppy icon anymore you can use the toggle button next to the delete button (trash bin icon) to switch the device on and off.
 
-## Using the MQTT interface for example with Node-RED
+## Using the MQTT interface together with Node-RED
 
-Coming soon.
+### SEPIA MQTT Setup
+
+MQTT is a "lightweight, publish-subscribe network protocol that transports messages between devices" (Wikipedia) and has become a common and very popular method for IoT connections. There are different ways in SEPIA to make use of MQTT but in this section the focus is on how to send state updates to Node-RED.  
+**Note:** To make this example work you'll need access to a MQTT broker (server). If you're not already running one check out [Eclipse Mosquitto](https://mosquitto.org/).
+
+First we will create a new interface for your MQTT broker (see previous section). As before you can create as many interfaces as you like for different MQTT brokers but please note that SEPIA will establish a **permanent connection to each of these brokers** at startup as long as the interface exists, **even if it is not in use!**  
+
+Here is an example for a broker using a TCP connection (WebSocket is possible as well) including username/password authentication:
+
+<p align="center">
+  <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/mqtt_sample_interface.png" alt="MQTT interface example"/>
+<br><span>Example interfaces for MQTT (TCP)</span>
+</p> 
+
+After you've created the interface you can edit your device card, select the interface and enter the **MQTT Topic** for your device into the field **'Int. Device Id'**.  
+**Important:** The topic name can be anything you like but SEPIA devices will **ALWAYS** start with `sepia/smart-devices/...` and it might be useful to include at least device type and room as well. In return SEPIA will listen to ALL messages that belong to the 'sepia/smart-devices' topic even if you haven't created a device for a specific sub-topic yet. Here is an example device card:
+
+<p align="center">
+  <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/mqtt_sample_card.png" alt="MQTT device card example"/>
+<br><span>Example device card for MQTT connections</span>
+</p> 
+
+### Node-RED Integration
+
+_to be continued ..._
 
 ## Using the ioBroker interface
 
