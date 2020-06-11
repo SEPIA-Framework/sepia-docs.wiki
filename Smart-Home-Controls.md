@@ -75,6 +75,8 @@ From v0.20.0 on the SEPIA client (app) has a setting for the **'local device sit
 
 Another feature that can be configured from the account page of the client settings is the **default temperature unit** (C for Celsius, F for Fahrenheit). If the device unit and user request do not fit SEPIA will try to automatically convert the units (e.g. "set temperature to 80 degrees Fahrenheit" will be converted to Celsius if required). Compared to the 'device site' this setting is part of the user account and will be applied to the client during log-in.
 
+***
+
 # Tutorial: openHAB
 
 If you have questions/comments about SEPIA + openHAB you can check out the [official openHAB forum topic](https://community.openhab.org/t/sepia-open-assistant-privacy-respecting-self-hosted-voice-control/75862) as well.
@@ -178,6 +180,8 @@ The SEPIA Control-HUB should show the correct values now if you press 'Get Devic
   
 To manually test your openHAB items configuration you can enter the URL `http://<openHAB Server Address>:8080/rest/items/<item name>` into your browser address field and check if the tags field lists `sepia-type` or `sepia-room` etc..
 
+***
+
 # Tutorial: FHEM
 
 If you have questions/comments about SEPIA + FHEM you can check out the [official FHEM forum topic](https://forum.fhem.de/index.php?topic=102000.msg955249#msg955249) as well.
@@ -189,6 +193,8 @@ SEPIA can use FHEM to control numerous smart home devices out-of-the-box after y
 ### Registration of SEPIA and tweaking devices
 SEPIA will recognize some items automatically depending on the attributes set in FHEM but you can easily configure each one via the SEPIA Control-HUB. Simply follow the steps mentioned in the [previous section](https://github.com/SEPIA-Framework/sepia-docs/wiki/Smart-Home-Controls#configuration-of-devices) to load device-cards. Before you can change the item configuration make sure to press the **register SEPIA** button (this will create SEPIA attributes on the FHEM server). Item configuration changes are sent to the FHEM server directly **BUT** will only be stored permanently in your FHEM HUB after you've pressed the ['save config' button of FHEM](https://wiki.fhem.de/wiki/Configuration) (this might be different for non-default FHEM setups).  
 To check if an item is configured correctly and responses to the SEPIA interface you can use the 'toggle' button on the top right of each device-card.
+
+***
 
 # Tutorial: SEPIA Internal Multi-HUB
 
@@ -346,7 +352,9 @@ You might have noticed that the example above shows an entry for the field **'Cu
 </p> 
 
 The default commands in SEPIA to enable (switch on/open/etc.) or disable (switch off/close/etc.) devices are `"enable":"on"` and `"disable":"off"`, but in our specific ioBroker example this will not work. Our device only accepts numbers and interprets them as percentage. So we apply "Custom Config" to overwrite them using "100" (%) for on and "0" (%) for "off". Any values in between will simply be numbers as well `"number":"<val>"` e.g. for sentences like "Set the lights to 50%". `<val>` here simply means "value" as given by the user (e.g. 50).
-  
+
+***
+
 # Testing
 
 The first step to see if your devices are integrated properly should always be to use the "toggle" button on the top right corner of every device card in your SEPIA Control HUB. This button will try to switch between the states "enable" and "disable" which can mean "on/off" or "open/close" etc..
