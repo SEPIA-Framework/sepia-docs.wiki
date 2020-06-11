@@ -13,6 +13,7 @@ PLEASE NOTE: This site is still under construction, things might change or docs 
 * [[Third-party services and (free) API keys|API-keys]]
 * [[Securing your server and opening it to the world|SSL for your Server]]
 * [[Setting up a smart home system|Smart-Home-Controls]]
+* [Building a smart speaker/display using the DIY SEPIA Client for Raspberry Pi](https://github.com/SEPIA-Framework/sepia-installation-and-setup/blob/master/sepia-client-installation/rpi/README.md)
 * _Coming soon: setting up private speech recognition system_
 * [[Updating SEPIA Home Server|Update-SEPIA]]
 
