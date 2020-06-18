@@ -20,6 +20,7 @@ PLEASE NOTE: This site is still under construction, things might change or docs 
 ### Customizing SEPIA:
 * [[Creating your own smart service (aka: skill or voice action)|Creating-your-own-smart-service-(aka:-skill-or-voice-action)]]
 * [[Adding global predefined custom sentences and answers|Adding-global-predefined-custom-sentences-and-answers]]
+* [[Editing SEPIA radio stations|Editing-SEPIA-Radio-Stations]]
 
 ### Additional info:
 * [[Configuring your local network to run SEPIA|Network-Configurations]]
