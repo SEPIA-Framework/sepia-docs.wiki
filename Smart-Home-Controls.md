@@ -25,7 +25,7 @@ SEPIA can use different smart home systems (often called HUBs in this document) 
 
 The quick setup roughly looks like this: 
 * Install your favorite smart home HUB software (e.g. openHAB or FHEM)
-* Open the SEPIA Control-HUB and add the HUB server URL and name to your SEPIA-Assist server config (e.g.: `smarthome_hub_host=http://localhost:8080/test`, `smarthome_hub_name=test`)
+* Open the SEPIA Control-HUB, choose your smart home HUB (e.g. openHAB, FHEM, Internal) and add the HUB server URL and name to your SEPIA-Assist server config (e.g.: `smarthome_hub_host=http://localhost:8080/test`, `smarthome_hub_name=test`)
 * Give your (or any) SEPIA user the `smarthomeguest` role to control devices and optionally the `smarthomeadmin` role to get access to the smart home configuration via SEPIA Control-HUB
 * Use the SEPIA Control-HUB to check your smart home HUB connection and tweak device settings as necessary
 * Use your SEPIA client to control your smart home via voice :sunglasses: 
@@ -42,7 +42,9 @@ To communicate with a smart home system (HUB) the SEPIA-Framework usually uses t
 <br><span>Example using FHEM as HUB</span>
 </p>
   
-**Older versions:** Go to the 'Core Settings' page in the SEPIA Control-HUB and load the persistent Assist-Server settings by pressing the "get" button at the top (the same settings can be found in your installation folder, usually: `~/SEPIA/sepia-assist-server/Xtensions/assist.custom.properties`). Look for the entrys: `smarthome_hub_host` and `smarthome_hub_name` and fill in the sever URL (including the port) and smart home HUB brand ('openhab', 'fhem', 'test', ...), e.g.:  
+**Older versions:**  
+In previous versions of SEPIA you had to set the smart home HUB via the 'Core Settings' page in the SEPIA Control-HUB. You can still do this but please consider updating instead ;-).  
+Old way: Load the persistent Assist-Server settings by pressing the "get" button at the top of the 'Core Settings' page (the same settings can be found in your installation folder, usually: `~/SEPIA/sepia-assist-server/Xtensions/assist.custom.properties`). Look for the entrys: `smarthome_hub_host` and `smarthome_hub_name` and fill in the sever URL (including the port) and smart home HUB brand ('openhab', 'fhem', 'internal', 'test', ...), e.g.:  
 ```
 smarthome_hub_host=http://192.168.0.10:8080
 smarthome_hub_name=openhab
@@ -209,7 +211,7 @@ It is important to understand the pros and cons of this setup so here is a littl
 * _Con_: Setup is a bit more complicated and time consuming, especially if you want to control many devices
 * _Con_: If you change the settings of the external HUB you probably need to adjust SEPIA settings as well
 
-To setup the internal HUB choose "Internal (SEPIA)" as system in the drop-down field and enter an arbitrary value for "Server", e.g. "internal" (this is required because the server expects a non-null value). It should look like this:  
+To setup the internal HUB **choose "Internal (SEPIA)" as system** in the drop-down field and enter an arbitrary value for "Server", e.g. "internal" (this is required because the server expects a non-null value). It should look like this:  
 <p align="center">
   <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/setup_sh_system_b.png" alt="Smart Home HUB Setup"/>
 <br><span>Setup for SEPIA's internal HUB</span>
@@ -274,7 +276,9 @@ To test the connection first reload all devices and check if the red floppy icon
 MQTT is a "lightweight, publish-subscribe network protocol that transports messages between devices" (Wikipedia) and has become a common and very popular method for IoT connections. There are different ways in SEPIA to make use of MQTT but in this section the focus is on how to send state updates to Node-RED.  
 **Note:** To make this example work you'll need access to a MQTT broker (server). If you're not already running one check out [Eclipse Mosquitto](https://mosquitto.org/).
 
-First we will create a new interface for your MQTT broker (see previous section). As before you can create as many interfaces as you like for different MQTT brokers but please note that SEPIA will establish a **permanent connection to each of these brokers** at startup as long as the interface exists, **even if it is not in use!**  
+First make sure you've set up the **Internal Multi-HUB** properly as described at the top of this section.  
+  
+We will now create a new interface for your MQTT broker (see previous section). As before you can create as many interfaces as you like for different MQTT brokers but please note that SEPIA will establish a **permanent connection to each of these brokers** at startup as long as the interface exists, **even if it is not in use!**  
 
 Here is an example for a broker using a TCP connection (WebSocket is possible as well) including username/password authentication:
 
@@ -293,7 +297,9 @@ After you've created the interface you can edit your device card, select the int
 
 ### Node-RED Integration
 
-In Node-RED we first need to add a connection to the same MQTT broker that we used in SEPIA. This can be done via the `mqtt in` node. Here is a configuration that fits to the previous example:
+First make sure you've set up the **Internal Multi-HUB** properly as described at the top of this section.  
+  
+In Node-RED we need to add a connection to the same MQTT broker that we used in SEPIA. This can be done via the `mqtt in` node. Here is a configuration that fits to the previous example:
 
 <p align="center">
   <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/nodered_mqtt_device_setup.png" alt="Node-RED MQTT input node"/>
@@ -313,6 +319,8 @@ Now it is up to you to make use of this information and connect your Node-RED lo
 
 ## Using the ioBroker interface
 
+First make sure you've set up the **Internal Multi-HUB** properly as described at the top of this section.  
+  
 To connect SEPIA to ioBroker it is required to install the [Simple-API adapter](https://github.com/ioBroker/ioBroker.simple-api) for ioBroker first, since we will use the HTTP REST interface it creates. It is important to note that your **ioBroker PORT** and your **Simple-API PORT** **will be different**. Keep that in mind when you add the SEPIA interface (use the Simple-API port ;-) )
 
 ### Adding new Interfaces
