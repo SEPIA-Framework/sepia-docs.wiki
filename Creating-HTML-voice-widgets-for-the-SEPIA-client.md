@@ -8,7 +8,7 @@ All this features make custom view frames a powerful tool to create **voice widg
 
 ## How-to
 
-The best way to get started is to look at the examples that can be found on the SEPIA server folder for custom views: `~/SEPIA/sepia-assist-server/Xtensions/WebContent/views/` and the info for the new `control custom frame` command inside the Teach-UI (the `?` button next to the command).  
+The best way to get started is to look at the examples that can be found in the SEPIA server folder for custom views: `~/SEPIA/sepia-assist-server/Xtensions/WebContent/views/` and the info/examples for the new `control custom frame` command inside the Teach-UI (the `?` button next to the command).  
   
 More info coming soon ...
 
