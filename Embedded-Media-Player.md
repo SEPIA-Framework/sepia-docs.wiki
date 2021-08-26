@@ -1,5 +1,3 @@
-# Embedded Media Player
-
 The embedded media player is a modular component of the [SEPIA Client app](https://github.com/SEPIA-Framework/sepia-html-client-app) (v0.24+) that integrates fully into the client media and controls interface. It is typically used to play streaming music or videos.
 
 ## How to Customize
