@@ -20,9 +20,16 @@ The new weather service in SEPIA v2.5.0 does **not require an API key** (at the 
 ### Google Maps
 
 **Info:** Currently the default GEO-coder service in SEPIA. Required to get names for places and GPS coordinates.  
-**Get key:** https://cloud.google.com/maps-platform - ~10000 calls per month free  
+**Get key:** https://console.cloud.google.com/apis/dashboard - Check the current quota for free API calls  
 **Value in config file:**  
 `google_maps_key=...`  
+
+### YouTube API
+
+**Info:** Used to search videos on YouTube.  
+**Get key:** https://console.cloud.google.com/apis/dashboard - Check the current quota for free API calls  
+**Value in config file:**  
+`youtube_api_key=...`  
 
 ### Spotify API
 
