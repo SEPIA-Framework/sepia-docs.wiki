@@ -20,7 +20,8 @@ PLEASE NOTE: This site is still under construction, things might change or docs 
 ### Customizing SEPIA:
 * [[Creating your own smart service (aka: skill or voice action)|Creating-your-own-smart-service-(aka:-skill-or-voice-action)]]
 * [[Adding global predefined custom sentences and answers|Adding-global-predefined-custom-sentences-and-answers]]
-* [[Creating HTML voice widgets for the SEPIA client|Creating-HTML-voice-widgets-for-the-SEPIA-client]]
+* [[Creating HTML voice widgets for the SEPIA Client|Creating-HTML-voice-widgets-for-the-SEPIA-client]]
+* [[Replacing/updating the embedded SEPIA Client media-player|Embedded-Media-Player]]
 * [[Editing SEPIA radio stations|Editing-SEPIA-Radio-Stations]]
 * [Changing the client wake-word](https://github.com/SEPIA-Framework/sepia-html-client-app/blob/master/www/xtensions/picovoice/README.md)
 
