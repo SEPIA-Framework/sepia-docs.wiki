@@ -15,7 +15,7 @@ bash install-environment-raspbian.sh
 ## Starting from scratch 
 
 ### Installing a fresh Raspbian
-1. Get the latest Raspbian lite (no desktop version): [downloads.raspberrypi.org](https://downloads.raspberrypi.org/raspbian_lite_latest)
+1. Get the latest Raspbian/Raspberry Pi OS **Lite** (without desktop): [Download](https://www.raspberrypi.org/software/operating-systems/)
 2. Get Etcher (portable) to flash Raspbian to your Micro-SD card (it's really easy): [etcher.io](https://etcher.io/)
 3. Open Etcher, select the Raspbian Zip-file you've downloaded, select your Card-reader with your Micro-SD card as target and start flashing.
 4. After flashing finished remove your Micro-SD from the reader and put it back in (to reload the new file-system) then open the Micro-SD card (should be called "boot") and create an empty file called "ssh" (no file ending). This will make sure that you can login via SSH to your Pi later.
