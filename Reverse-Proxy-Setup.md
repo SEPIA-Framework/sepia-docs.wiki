@@ -5,7 +5,7 @@ SEPIA for example requires a reverse proxy if you want to access it safely from 
 
 ## SEPIA reverse proxy
 
-SEPIA has its [own reverse proxy](https://github.com/SEPIA-Framework/sepia-reverse-proxy) that is included in the SEPIA-Home installation ([SEPIA-Home/sepia-reverse-proxy) and can be used for testing, prototyping or local networks. In theory it works as main proxy as well but I'd recommend to use one of the more advanced proxies mentioned below.
+SEPIA has its [own reverse proxy](https://github.com/SEPIA-Framework/sepia-reverse-proxy) that was included in previous SEPIA-Home installations ([SEPIA-Home/sepia-reverse-proxy). It can still be used for testing, prototyping or local networks, but it hasn't been updated for a while and its better to simply use one of the more advanced proxies mentioned below.
 
 ## [Nginx](https://nginx.org/en/) example setup for SEPIA
 
