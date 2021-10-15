@@ -60,9 +60,14 @@ Define LOCATION sepia
 Define HOST localhost
 Define DOMAIN sepia.example.com
 
+# Make sure forward-proxy is disabled
+ProxyRequests Off
+
+# Define reverse-proxy locations
 ProxyPass /${LOCATION}/assist/ http://${HOST}:20721/
 ProxyPass /${LOCATION}/teach/ http://${HOST}:20722/
 
+# Upgrade WebSocket connection
 <Location /${LOCATION}/chat/>
   ProxyPass http://${HOST}:20723/
 
