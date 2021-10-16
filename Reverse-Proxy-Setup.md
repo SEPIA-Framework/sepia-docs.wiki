@@ -45,6 +45,25 @@ server {
 		proxy_read_timeout 14400;
 	}
 
+	location /sepia/stt/ {
+		proxy_pass http://[my-sepia-stt-ip]:20741/;
+	}
+	location /sepia/stt/socket {
+		proxy_pass http://[my-sepia-stt-ip]:20741/socket;
+		proxy_http_version 1.1;
+		proxy_set_header Upgrade $http_upgrade;
+		proxy_set_header Connection $connection_upgrade;
+		proxy_read_timeout 30s;
+	}
+	
+	location /sepia/marytts/ {
+		add_header Access-Control-Allow-Origin "$http_origin" always;
+		add_header Access-Control-Allow-Headers "Origin, Content-Type, Accept" always;
+		add_header Access-Control-Allow-Methods "GET, POST, PUT, OPTIONS, DELETE" always;
+		proxy_pass http://[my-mary-tts-ip]:59125/;
+		# NOTE: If you want to access a Mary-TTS compatible API directly you can use this
+	}
+
 	# ADD your SSL configuration here ...
 }
 ```
