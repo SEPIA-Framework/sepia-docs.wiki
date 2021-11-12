@@ -4,7 +4,7 @@ Here you will find more detailed instructions for certain platforms like the Ras
 
 ## Raspberry Pi Installation via script
 
-If you're already running a (fresh and clean) Raspbian Lite the recommended way to install SEPIA-Home server is to download the installation script and follow the on-screen instructions:
+If you're already running a (fresh and clean) Raspberry Pi OS Lite the recommended way to install SEPIA-Home server is to download the installation script and follow the on-screen instructions:
 ```
 mkdir ~/tmp
 cd ~/tmp
@@ -14,28 +14,24 @@ bash install-environment-raspbian.sh
 
 ## Starting from scratch 
 
-### Installing a fresh Raspbian
-1. Get the latest Raspbian/Raspberry Pi OS **Lite** (without desktop): [Download](https://www.raspberrypi.org/software/operating-systems/)
-2. Get Etcher (portable) to flash Raspbian to your Micro-SD card (it's really easy): [etcher.io](https://etcher.io/)
-3. Open Etcher, select the Raspbian Zip-file you've downloaded, select your Card-reader with your Micro-SD card as target and start flashing.
-4. After flashing finished remove your Micro-SD from the reader and put it back in (to reload the new file-system) then open the Micro-SD card (should be called "boot") and create an empty file called "ssh" (no file ending). This will make sure that you can login via SSH to your Pi later.
-5. Optionally you can add access to your Wifi (not-recommended for this server), here is a good blog-article about it on  [Medium](https://medium.com/@danidudas/install-raspbian-jessie-lite-and-setup-wi-fi-without-access-to-command-line-or-using-the-network-97f065af722e) or you can deactivate Wifi and Bluetooth to save some resources (recommended). For the latter look for a file called config.txt on your Micro-SD and add (or replace) these lines:
-```
-# Disable Wifi
-dtoverlay=pi3-disable-wifi
-dtoverlay=pi3-disable-bt
-```
-6. Put the Micro-SD in your Raspberry Pi 3 and plug it in (network and power).
+### Installing a fresh Raspberry Pi OS (aka Raspbian)
+1. Download the official [Raspberry Pi Imager](https://www.raspberrypi.com/software/) and start it
+2. Choose Raspberry Pi OS Lite (from 'other' menu)
+3. Press 'Ctrl + Shift + X' to open Imager expert settings
+4. Activate SSH (required), set your time zone (important for timers etc.) and optionally configure Wifi, hostname, etc.
+5. Flash the SD card
+6. Eject the Micro-SD and plug it into your RPi
 
 ### Interlude: Getting your IP and setting up your router (optional)
 
 If you don't know how to find out the IP address of your Rasperry Pi please [see this guide about router configuration](Network-Configurations#setting-up-your-router).
 
-### Setting up Raspbian to run SEPIA
-1. Do you know the IP of your Raspberry Pi? Good :-) If you don't you can try to use `raspberrypi.local` as address (this is the default RPi "hostname" and will point to the IP on most networks). We will use it now to connect to the RPi via SSH. To do this you'll need a SSH tool. UNIX systems like MacOS and Linux have one available out-of-the-box, Windows 10 seems to have one as well, but if you are running Windows I recommend to download [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html).
+### Setting up Raspberry Pi OS to run SEPIA
+
+1. Do you know the IP of your Raspberry Pi? Good :-) If you don't you can try to use `raspberrypi.local` as address (this is the **default hostname** if you didn't change it during SD card flashing and will point to the IP on most networks). We will use it now to connect to the RPi via SSH. To do this you'll need a SSH tool. UNIX systems like MacOS and Linux have one available out-of-the-box, Windows 10 seems to have one as well, but if you are running Windows I recommend to download [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html).
 2. Windows: Open Putty, type pi@[my-IP-I-remember] into the "Host Name" field (Port stays 22) and click "Open".  
 Mac/Linux: Open a terminal an type `ssh pi@[my-IP-I-remember]`.
-3. You should see a password prompt now. Type "raspberry" (the default password of the Pi) and your are connected :-)
+3. You should see a password prompt now. Type "raspberry" (if you didn't change the default password during SD flashing) and your are connected :-)
 4. First we finish the configuration. Type `sudo raspi-config` and the Raspbian config tool will open.
 5. Use the tool to:
    * Define a new and secure password (and remember it!)
