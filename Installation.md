@@ -8,8 +8,7 @@ If you're already running a (fresh and clean) Raspberry Pi OS Lite the recommend
 ```
 mkdir ~/tmp
 cd ~/tmp
-wget https://raw.githubusercontent.com/SEPIA-Framework/sepia-installation-and-setup/master/scripts/install-environment-raspbian.sh
-bash install-environment-raspbian.sh
+wget https://sepia-framework.github.io/install/sepia-home-rpi.sh && bash sepia-home-rpi.sh
 ```
 
 ## Starting from scratch 
@@ -39,13 +38,13 @@ Mac/Linux: Open a terminal an type `ssh pi@[my-IP-I-remember]`.
    * Since we need every bit of memory go to Advanced Options -> Memory Split and set the memory to 16MB (we don't have a display anyway ^^)
    * Finish and reboot
 6. Wait for the reboot then login to your Pi again via SSH (with your new password).
-7. We will install Java now and a few additional packages. To make life easier there is a script in the SEPIA-Home bundle that will help you set up your environment. Download it to a temporary folder using wget:
+7. We will install Java and a few additional packages next. To make life easier there is a script in the SEPIA-Home bundle that will help you set up your environment. Download it to a temporary folder using wget:
 ```
 mkdir ~/tmp
 cd ~/tmp
-wget https://raw.githubusercontent.com/SEPIA-Framework/sepia-installation-and-setup/master/scripts/install-environment-raspbian.sh
+wget https://sepia-framework.github.io/install/sepia-home-rpi.sh
 ```
-8. Run the script with `bash install-environment-raspbian.sh` and follow the required steps (you can skip the optional ones). Make sure everything completes without errors especially the part with Java, SEPIA download and SEPIA extract.
+8. Run the script with `bash sepia-home-rpi.sh` and follow the required steps (you can skip the optional ones). Make sure everything completes without errors especially the part with Java, SEPIA download and SEPIA extract.
 9. Continue with step 3 (setup) of the [SEPIA quick start guide](https://github.com/SEPIA-Framework/sepia-installation-and-setup#quick-start). When you are done return here.
 10. Finally we take care that everything restarts properly when the Raspberry Pi boots up. To do that we add a cron-job:
 ```
