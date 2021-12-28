@@ -22,4 +22,7 @@ wget -N https://raw.githubusercontent.com/SEPIA-Framework/sepia-extensions/maste
 - As URL use `<assist_server>/views/path/to/my-view.html` (e.g. `<assist_server>/views/clock.html` or `<assist_server>/views/custom/my-view.html`)
 - Optionally add some `"data"` that will be sent to the to view during 'onOpen' or 'onFinishSetup' event
 
+## Backup
+
+NOTE: Put your own views in the '/views/custom/' folder to ensure they are properly included in a SEPIA backup.
 
