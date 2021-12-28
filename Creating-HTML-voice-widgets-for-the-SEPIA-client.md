@@ -8,7 +8,18 @@ All this features make custom view frames a powerful tool to create **voice widg
 
 ## How-to
 
-The best way to get started is to look at the examples that can be found in the SEPIA server folder for custom views: `~/SEPIA/sepia-assist-server/Xtensions/WebContent/views/` and the info/examples for the new `control custom frame` command inside the Teach-UI (the `?` button next to the command).  
+The best way to get started is to look at the examples that can be found in the SEPIA server folder for custom views: `~/SEPIA/sepia-assist-server/Xtensions/WebContent/views/` and the info/examples for the new `control custom frame` (frame_control) command inside the Teach-UI (the `?` button next to the command).  
   
-More info coming soon ...
+### Download/update example (Linux):
+```
+cd ~/SEPIA/sepia-assist-server/Xtensions/WebContent/views
+wget -N https://raw.githubusercontent.com/SEPIA-Framework/sepia-extensions/master/client-views/clock.html
+```
+
+### Open/use a custom view:
+- Define a "control custom frame" (frame_control) command via Teach-UI
+- Choose action `<on>` or `<show>`
+- As URL use `<assist_server>/views/path/to/my-view.html` (e.g. `<assist_server>/views/clock.html` or `<assist_server>/views/custom/my-view.html`)
+- Optionally add some `"data"` that will be sent to the to view during 'onOpen' or 'onFinishSetup' event
+
 
