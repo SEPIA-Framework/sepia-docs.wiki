@@ -81,15 +81,16 @@ Done :-)
 Sometimes you have other devices in your network that are using self-signed certificates for SLL/HTTPS. This is a perfectly valid method to securing your communication but you need to tell your SEPIA server to trust them or it will refuse to connect to those URLs.
 This is done by importing the self-signed SSL certificate into the "Trust-Store" of Java.  
   
-To import an self-signed certificate you can use a little helper script located at: `~/SEPIA/scripts/import_SSL_cert.sh`  
+To import an self-signed certificate you can use a little helper script located at: `~/SEPIA/scripts/import_SSL_cert_java.sh`  
+There are a few more import scripts you can try. Sometimes `bash import_SSL_cert_from_page.sh` might already be enough (will import the SSL cert. into the general store).
 
 ## Example
 
-The general usage of the script is: `bash import_SSL_cert.sh [REMOTE_ADR] [TRUSTSTORE] [PASSWD]` where the last two arguments are optional and should be skipped at first try.  
+The general usage of the script is: `bash import_SSL_cert_java.sh [REMOTE_ADR] [TRUSTSTORE] [PASSWD]` where the last two arguments are optional and should be skipped at first try.  
 Importing a self-signed certificate from the local domain "https://myserver.local:8087":
 ```
 cd ~/SEPIA/scripts
-bash import_SSL_cert.sh "https://myserver.local:8087"
+bash import_SSL_cert_java.sh "https://myserver.local:8087"
 ```
 
 Look out for error messages. If you see something related to "Truststore" your Java seems to be using an non-default path for it. If you can't find the correct settings feel free to ask for help in the issues section.
