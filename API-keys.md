@@ -10,31 +10,55 @@ Look for the config file "assist.*.properties" (usually "custom" when you are us
 
 The new weather service in SEPIA v2.5.0 does **not require an API key** (at the moment) thanks to the great work of [the Norwegian Meteorological Institute](https://www.met.no) BUT some parts of the service require geo-search, e.g. when you say "New York" the geo-coder has to find the corresponding GPS location. This currently still requires a "Google Maps" API key (working on alternatives).
 
-### Forecast.io/DarkSky
+### Weather - Forecast.io/DarkSky
 
 **Info:** The pre v2.5.0 weather service in SEPIA. It has been bought by Apple will be unavailable for developers soon :-(  
 **Get key:** https://darksky.net/dev/register - 1000 calls per day free  
-**Value in config file:**  
-`forecast_io_key=...`  
+**Value in config file:**
+```
+forecast_io_key=...
+```
 
-### Google Maps
+### Maps - Google Maps
 
-**Info:** Currently the default GEO-coder service in SEPIA. Required to get names for places and GPS coordinates.  
+**Info:** One of the available GEO-coder services in SEPIA. Used to get names for places, GPS coordinates or directions.  
 **Get key:** https://console.cloud.google.com/apis/dashboard - Check the current quota for free API calls  
-**Value in config file:**  
-`google_maps_key=...`  
+**Values in config file:**
+```
+default_geo_api=google
+default_poi_api=google
+default_directions_api=google
+google_maps_key=...
+```
 
-### YouTube API
+### Maps - Graphhopper
 
-**Info:** Used to search videos on YouTube.  
+**Info:** One of the available GEO-coder services in SEPIA. Used to get names for places, GPS coordinates or directions.  
+**Get key:** https://www.graphhopper.com/developers/ - Create an account and check the quota for free API calls  
+**Values in config file:**
+```
+default_geo_api=graphhopper
+default_poi_api=graphhopper
+default_directions_api=graphhopper
+graphhopper_key=...
+```
+
+### Music - YouTube API
+
+**Info:** Used to search videos on YouTube. You can define a different API URL if required.  
 **Get key:** https://console.cloud.google.com/apis/dashboard - Check the current quota for free API calls  
-**Value in config file:**  
-`youtube_api_key=...`  
+**Value in config file:**
+```
+youtube_api_key=...
+youtube_api_url=https://youtube.googleapis.com/youtube/v3/search
+```
 
-### Spotify API
+### Music - Spotify API
 
 **Info:** Required if you want to search the Spotify database and generate URIs for songs etc. that can be used to start the app.  
 **Get key:** Register here: https://www.spotify.com/de/signup/ then log-in here: https://developer.spotify.com/dashboard/ and go to: `CREATE CLIENT ID`, choose and app name (anything) and choose non-commercial. Finally click `show client secret` and copy the key.  
-**Values in config file:**  
-`spotify_client_id=...`  
-`spotify_client_secret=...`  
+**Values in config file:**
+```
+spotify_client_id=...
+spotify_client_secret=...
+```
