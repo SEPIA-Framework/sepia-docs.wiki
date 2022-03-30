@@ -5,7 +5,7 @@ The [SEPIA Control-HUB (aka admin web-tools)](https://github.com/SEPIA-Framework
 There is also a public version at https://sepia-framework.github.io/tools/index.html but please note that you need to set up your SEPIA server with an SSL certificate (HTTPS access) to be able to use it (cross-origin security).  
 
 ## Login to the tools
-To edit a user you first need to log-in as admin to the SEPIA-Assist server (your authentication server). When you open the tools you'll see a login-box. Extend the box (the little arrow at the bottom of the box) and check the server address, it should look like this: `http://[my-sepia-assist-ip]:20721/` or `http://raspberrypi.local:20721`. When you are using the SEPIA Proxy with SSL it might also look like this: `https://my.server.com/sepia/`. Enter your admin user-name and password and press 'login'.  
+To edit a user you first need to log-in as admin to the SEPIA-Assist server (your authentication server). The default username is `uid1003` or `admin@sepia.localhost` and the password has been set during setup. When you open the tools you'll see a login-box. Extend the box (the little arrow at the bottom of the box) and check the server address, it should look like this: `http://[my-sepia-assist-ip]:20721/` or `http://raspberrypi.local:20721`. When you are using the SEPIA Proxy with SSL it might also look like this: `https://my.server.com/sepia/`. Enter your admin user-name and password and press 'login'.  
   
 NOTE: In older versions (SEPIA HOME < v2.2.0) you will not see the login-box. Instead enter your server address into the 'Custom Server' field and use the button below to login.  
 
