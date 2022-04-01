@@ -44,10 +44,16 @@ Start the SEPIA Control-HUB and log in with your admin account then open the pag
   
 If your smart home HUB is **secured by a username and password** via HTTP basic authentication or an access token delivered via the HTTP request header you currently have to open the 'Core Settings' page in your SEPIA Control-HUB and add this information via the fields `smarthome_hub_auth_type` (e.g. 'Basic' or 'Bearer') and `smarthome_hub_auth_data` (e.g. base64 encoded username:password or access token), e.g.:
 ```
+smarthome_hub_auth_type=Bearer
+smarthome_hub_auth_data=...my-token...
+```
+
+or:
+```
 smarthome_hub_auth_type=Basic
 smarthome_hub_auth_data=bXl1c2VyOjEyMzQ1
 ```  
-I this example the auth. data represents the base64 encoded username:password combination for 'myuser:12345'. There are online tools that can encode your data if you don't know how to generate the string.
+I this example the basic auth. data represents the base64 encoded username:password combination for 'myuser:12345' (=bXl1c2VyOjEyMzQ1). There are online tools that can encode your data if you don't know how to generate the string.
   
 **Remember to restart the server afterwards to activate your changes!**
 
@@ -82,7 +88,8 @@ If you have questions/comments about SEPIA + openHAB you can check out the [offi
 Please see the openHAB [installation guide](https://www.openhab.org/docs/installation/) and [documentation](https://www.openhab.org/docs/#getting-started) to learn how to set up your openHAB server if you've never used one before (it is open-source and works very well on a Raspberry Pi ^_^).  
 SEPIA can use [openHAB](https://www.openhab.org/) to control numerous smart home devices out-of-the-box after you've set up the connection between SEPIA and your openHAB server as described [previously](https://github.com/SEPIA-Framework/sepia-docs/wiki/Smart-Home-Controls#access-to-a-smart-home-hub). Typically the address for the openHAB REST interface is the IP-address followed by port 8080, e.g.: `http://192.168.178.13:8080`. The `smarthome_hub_name` is `openhab`.  
 
-**NOTE 1:** Since openHAB 3 authentication seems to be mandatory! In this case please **activate basic authentication in your openHAB settings**.  
+**NOTE 1:** Since openHAB 3 authentication seems to be mandatory! In this case please use auth. type `Bearer` with your API token or use `Basic` and **activate basic authentication in your openHAB settings**.  
+  
 **NOTE 2:** If you set up your items via *.items file/script and not the GUI your items might be **write protected** for SEPIA! Please check out the instructions below.  
   
 ### Tweaking devices
