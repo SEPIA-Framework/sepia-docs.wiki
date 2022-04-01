@@ -36,20 +36,13 @@ The quick setup roughly looks like this:
 
 To communicate with a smart home system (HUB) the SEPIA-Framework usually uses the REST interface of the HUB, so the first thing you need to do is to tell the [SEPIA Assist-Server](https://github.com/SEPIA-Framework/sepia-assist-server) where to find the HUB interface and what type of interface it is. This can be done via the [SEPIA Control-HUB (admin tools)](https://github.com/SEPIA-Framework/sepia-admin-tools/tree/master/admin-web-tools).  
   
-**SEPIA v2.5.0+:** Start the SEPIA Control-HUB and log in with your admin account then open the page 'Smart Home'. In the 'Smart Home HUB' section on top of the page select one of the supported systems. Systems like FHEM and openHAB can be accessed directly and for systems like ioBroker or a general MQTT interface you can use 'Internal (SEPIA)'. The **SEPIA internal interface will also allow you to combine multiple different instances** of FHEM or openHAB. Enter the URL of your Smart Home HUB (see individual sections below for more details) in the 'Server' field and press 'Write HUB info'. This will store the data in the settings file of your SEPIA server and will trigger a server restart as well. If you need to enter authentication info for non-internal HUBs please follow the description below about `smarthome_hub_auth_type` and `smarthome_hub_auth_data`.  
+Start the SEPIA Control-HUB and log in with your admin account then open the page 'Smart Home'. In the 'Smart Home HUB' section on top of the page select one of the supported systems. Systems like FHEM and openHAB can be accessed directly and for systems like ioBroker or a general MQTT interface you can use 'Internal (SEPIA)'. The **SEPIA internal interface will also allow you to combine multiple different instances** of FHEM or openHAB. Enter the URL of your Smart Home HUB (see individual sections below for more details) in the 'Server' field and press 'Write HUB info'. This will store the data in the settings file of your SEPIA server and will trigger a server restart as well. If you need to enter authentication info for non-internal HUBs please follow the description below about `smarthome_hub_auth_type` and `smarthome_hub_auth_data`.  
 <p align="center">
   <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/setup_sh_system_a.png" alt="Smart Home HUB Setup"/>
 <br><span>Example using FHEM as HUB</span>
 </p>
   
-**Older versions:**  
-In previous versions of SEPIA you had to set the smart home HUB via the 'Core Settings' page in the SEPIA Control-HUB. You can still do this but please consider updating instead ;-).  
-Old way: Load the persistent Assist-Server settings by pressing the "get" button at the top of the 'Core Settings' page (the same settings can be found in your installation folder, usually: `~/SEPIA/sepia-assist-server/Xtensions/assist.custom.properties`). Look for the entrys: `smarthome_hub_host` and `smarthome_hub_name` and fill in the sever URL (including the port) and smart home HUB brand ('openhab', 'fhem', 'internal', 'test', ...), e.g.:  
-```
-smarthome_hub_host=http://192.168.0.10:8080
-smarthome_hub_name=openhab
-```  
-If your smart home HUB is secured by a user-name and password via HTTP basic authentication or an access token delivered via the HTTP request header you can add this information via the fields `smarthome_hub_auth_type` (e.g. 'Basic' or 'Bearer') and `smarthome_hub_auth_data` (e.g. base64 encoded username:password or access token), e.g.:
+If your smart home HUB is **secured by a username and password** via HTTP basic authentication or an access token delivered via the HTTP request header you currently have to open the 'Core Settings' page in your SEPIA Control-HUB and add this information via the fields `smarthome_hub_auth_type` (e.g. 'Basic' or 'Bearer') and `smarthome_hub_auth_data` (e.g. base64 encoded username:password or access token), e.g.:
 ```
 smarthome_hub_auth_type=Basic
 smarthome_hub_auth_data=bXl1c2VyOjEyMzQ1
@@ -87,7 +80,8 @@ If you have questions/comments about SEPIA + openHAB you can check out the [offi
   
 ### Installation
 Please see the openHAB [installation guide](https://www.openhab.org/docs/installation/) and [documentation](https://www.openhab.org/docs/#getting-started) to learn how to set up your openHAB server if you've never used one before (it is open-source and works very well on a Raspberry Pi ^_^).  
-SEPIA can use [openHAB](https://www.openhab.org/) to control numerous smart home devices out-of-the-box after you've set up the connection between SEPIA and your openHAB server as described [previously](https://github.com/SEPIA-Framework/sepia-docs/wiki/Smart-Home-Controls#access-to-a-smart-home-hub). Typically the address for the openHAB REST interface is the IP-address followed by port 8080, e.g.: `http://192.168.178.13:8080`. The `smarthome_hub_name` is `openhab`.
+SEPIA can use [openHAB](https://www.openhab.org/) to control numerous smart home devices out-of-the-box after you've set up the connection between SEPIA and your openHAB server as described [previously](https://github.com/SEPIA-Framework/sepia-docs/wiki/Smart-Home-Controls#access-to-a-smart-home-hub). Typically the address for the openHAB REST interface is the IP-address followed by port 8080, e.g.: `http://192.168.178.13:8080`. The `smarthome_hub_name` is `openhab`.  
+**NOTE:** Since openHAB 3 authentication seems to be mandatory! In this case please **activate basic authentication in your openHAB settings**.
   
 ### Tweaking devices
 SEPIA will recognize some items automatically depending on their "category" field in openHAB but sometimes you'll want to adjust the item configuration manually. Depending on the way you manage your items in openHAB select one of the following ways to proceed:
@@ -104,6 +98,16 @@ Group gLR_Light	"Dimmable Light Living Room [%s]"	<light>	["sepia-type=light", "
 ```
 Tags and possible values (SEPIA-Home v2.5.0):  
   
+<details>
+<summary>sepia-name</summary>
+<br>
+
+* Ambient, Lamp (2), Left, ... any name you want to use
+
+**NOTE:** The device type usually does not belong into the name, e.g. if you want to say "turn on ambient light" call your device just "Ambient" ;-)
+
+</details>
+
 <details>
 <summary>sepia-type</summary>
 <br>
