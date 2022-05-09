@@ -64,9 +64,9 @@ docker run --rm --name=sepia_home -p 20726:20726 -v sepia-home-share:/home/admin
 
 Backup your SEPIA shared folder (Docker volume) on your host machine before you start! ;-)  
   
-For newer containers (v2.6.2+) you can simply pull the latest container to update your server.  
+For newer containers **(v2.6.2+) you can simply pull the latest** container to update your server.  
   
-If you have an older container (v2.6.1 or older) please follow these steps:
+If you have an **older container (v2.6.1 or older)** please follow these steps:
 * Close your existing container
 * Create an EMPTY folder for the new user data folder, e.g.: `mkdir /home/[my-user]/sepia-home-share-v2`
 * Run your container with BOTH shared folders and terminal access: 
