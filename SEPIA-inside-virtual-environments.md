@@ -38,7 +38,7 @@ docker volume create sepia-home-share
 It is surprisingly complicated to handle this properly in Windows :-/. If you simply add a folder to the run command in Docker Desktop the container will most likely fail to copy over the data and your folders stays empty :man_shrugging: (in Linux it just works).
 
 ### Alternative (any system)
-Use [docker cp](https://docs.docker.com/engine/reference/commandline/cp/) to copy the SEPIA user data folder (since v2.6.2: `$HOME/sepia-home-data`) from your container to your host system and then use the '-v' option with the path to your folder instead of the volume name.  
+Use [docker cp](https://docs.docker.com/engine/reference/commandline/cp/) to copy the SEPIA user data folder (since v2.6.2: `/home/admin/sepia-home-data`) from your container to your host system and then use the '-v' option with the path to your folder instead of the volume name.  
 In Windows you might need to do some additional configuration via the 'shared drives' page of the Docker settings.
 
 ## Run SEPIA-Home setup on first start
