@@ -62,18 +62,20 @@ docker run --rm --name=sepia_home -p 20726:20726 -v sepia-home-share:/home/admin
 
 ## Update your container
 
-* Backup your SEPIA shared folder (Docker volume) on your host machine before you start! ;-)
-* Since v2.6.2 you can simply pull the latest container to update your server.
-* If you have an older container please follow these steps:
-  * Close your existing container
-  * Create an EMPTY folder for the new user data folder, e.g.: `mkdir /home/[my-user]/sepia-home-share-v2`
-  * Run your container with BOTH shared folders and terminal access: 
-  ```
-  docker run --rm -it --name=sepia_home -v sepia-home-share:/home/admin/SEPIA -v /home/[my-user]/sepia-home-share-v2:/home/admin/sepia-home-data sepia/home:[your-version] /bin/bash
-  ```
-  * Inside your container go to `$HOME/SEPIA` and run the update script manually: `bash update-sepia.sh`
-  * If the process was successful enter the folder again `cd $HOME/SEPIA` and run `bash scripts/create-external-data-folder.sh`. This will create and set up the new user folder, moving all your stuff from your current Docker volume.
-  * Exit the container: `exit`
-  * Create a new Docker volume using the host folder `/home/[my-user]/sepia-home-share-v2` (or whatever you've used above)
-  * Pull the latest container and start it using your new Docker volume
-  * Check if everything is working ^^
+Backup your SEPIA shared folder (Docker volume) on your host machine before you start! ;-)  
+  
+For newer containers (v2.6.2+) you can simply pull the latest container to update your server.  
+  
+If you have an older container (v2.6.1 or older) please follow these steps:
+* Close your existing container
+* Create an EMPTY folder for the new user data folder, e.g.: `mkdir /home/[my-user]/sepia-home-share-v2`
+* Run your container with BOTH shared folders and terminal access: 
+```
+docker run --rm -it --name=sepia_home -v sepia-home-share:/home/admin/SEPIA -v /home/[my-user]/sepia-home-share-v2:/home/admin/sepia-home-data sepia/home:[your-version] /bin/bash
+```
+* Inside your container go to `$HOME/SEPIA` and run the update script manually: `bash update-sepia.sh`
+* If the process was successful enter the folder again `cd $HOME/SEPIA` and run `bash scripts/create-external-data-folder.sh`. This will create and set up the new user folder, moving all your stuff from your current Docker volume.
+* Exit the container: `exit`
+* Create a new Docker volume using the host folder `/home/[my-user]/sepia-home-share-v2` (or whatever you've used above)
+* Pull the latest container and start it using your new Docker volume
+* Check if everything is working ^^
