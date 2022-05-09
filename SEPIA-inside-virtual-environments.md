@@ -35,7 +35,8 @@ The easiest way (Docker Desktop):
 docker volume create sepia-home-share
 ```
 **The drawback:** This will create a volume inside your Docker VM (e.g. MobyLinuxVM) which is hard to manage if you want to create a backup of your SEPIA data. It will be shared with other containers though.  
-It is surprisingly complicated to handle this properly in Windows :-/. If you simply add a folder to the run command in Docker Desktop the container will most likely fail to copy over the data and your folders stays empty :man_shrugging: (in Linux it just works).
+  
+It is surprisingly complicated to handle this properly in Windows :-/. If you simply add a folder to the run command, for example via Docker Desktop the container will most likely fail to copy over the data and your folder stays empty :man_shrugging: (in Linux it just works).
 
 ### Alternative (any system)
 Use [docker cp](https://docs.docker.com/engine/reference/commandline/cp/) to copy the SEPIA user data folder (since v2.6.2: `/home/admin/sepia-home-data`) from your container to your host system and then use the '-v' option with the path to your folder instead of the volume name.  
