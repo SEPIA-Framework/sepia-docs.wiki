@@ -58,7 +58,7 @@ If you want to run the automatic-setup once again with a modified `config.yaml` 
 
 The default run command for your SEPIA container should make a port available to access the SEPIA server (recommended 20726 but can be anything) and mount your volume (earlier we called it 'sepia-home-share'):
 ```
-docker run --rm --name=sepia_home -p 20726:20726 -v sepia-home-share:/home/admin/SEPIA sepia/home:latest"
+docker run --rm --name=sepia_home -p 20726:20726 -v sepia-home-share:/home/admin/sepia-home-data sepia/home:latest"
 ```
 (may or may not require `sudo`, depending on your setup)
 
