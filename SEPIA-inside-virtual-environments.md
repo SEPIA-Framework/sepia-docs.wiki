@@ -71,6 +71,11 @@ If you're planning to manage SSL (HTTPS) inside your container, e.g. with the se
 
 NOTE: If you do this after the first run of SEPIA-Home and you want to use SSL by default you have to manually run the SSL setup inside the container again (see "terminal access" in "first start" section above).
 
+## Custom TTS engines
+
+There are a hand full of [additional TTS systems](https://github.com/SEPIA-Framework/sepia-assist-server/tree/master/Xtensions/TTS) you can set up for SEPIA. They are not enabled by default because of the license (e.g. MBROLA) or resource requirements (Mary-TTS). If you install them manually the container will forget the changes after it is closed because the TTS systems are not yet included in the persistent data folder. You can add another shared volume for `/home/admin/SEPIA/sepia-assist-server/Xtensions/TTS` but this will have the **drawback** of not getting updates anymore via next Docker pull.  
+You can however run any Mary-TTS API compatible server (Mary-TTS, Larynx, Mimic3, etc.) outside of your SEPIA container and add it to your setup via the `marytts_server` field in your SEPIA settings (see SEPIA Control-HUB -> core settings page).
+
 ## Update your container
 
 Backup your SEPIA shared folder (Docker volume) on your host machine before you start! ;-)  
