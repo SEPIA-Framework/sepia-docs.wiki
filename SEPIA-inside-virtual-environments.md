@@ -20,7 +20,7 @@ Inside this machine enter `sudo sysctl -w vm.max_map_count=262144`.
 
 ## Create a shared volume
 
-Your SEPIA-Home installation needs to have a place to store data persistently. The most comfortable solution is to create an **EMPTY(!)** Docker volume in advance and add this to your run script. This way the Docker container will **automatically copy over all necessary data** to the empty volume on start. Here is how this works.
+Your SEPIA-Home installation needs to have a place to store data persistently. The most comfortable solution is to create an **EMPTY(!)** Docker volume in advance and add this to your run script. This way the Docker container will [**automatically copy over all necessary data**](https://docs.docker.com/storage/#tips-for-using-bind-mounts-or-volumes) to the empty volume on start. Here is how this works.
 
 ### Linux
 May or may not require `sudo`:
@@ -36,7 +36,7 @@ docker volume create sepia-home-share
 ```
 **The drawback:** This will create a volume inside your Docker VM (e.g. MobyLinuxVM) which is hard to manage if you want to create a backup of your SEPIA data. It will be shared with other containers though.  
   
-It is surprisingly complicated to handle this properly in Windows :-/. If you simply add a folder to the run command, for example via Docker Desktop the container will most likely fail to copy over the data and your folder stays empty :man_shrugging: (in Linux it just works).
+It is surprisingly complicated to handle this properly in Windows :-/. If you simply add a folder to the run command, for example via Docker Desktop the container will most likely fail to copy over the data and your folder stays empty :man_shrugging:. [According to the official Docker docs](https://docs.docker.com/storage/#tips-for-using-bind-mounts-or-volumes) the "bind mount" (folder added via run) should work if it didn't exist before.
 
 ### Alternative (any system)
 Use [docker cp](https://docs.docker.com/engine/reference/commandline/cp/) to copy the SEPIA user data folder (since v2.6.2: `/home/admin/sepia-home-data`) from your container to your host system and then use the '-v' option with the path to your folder instead of the volume name.  
