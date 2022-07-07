@@ -24,14 +24,14 @@ Your SEPIA-Home installation needs to have a place to store data persistently. T
 
 ### Linux
 ```
-SEPIA_SHARE=/home/[my-user]/sepia-home-share && mkdir -p $SEPIA_SHARE
-sudo docker volume create --opt type=none --opt device=$SEPIA_SHARE --opt o=bind sepia-home-share
+SEPIA_SHARE=/home/[my-user]/sepia-home-data && mkdir -p $SEPIA_SHARE
+sudo docker volume create --opt type=none --opt device=$SEPIA_SHARE --opt o=bind sepia-home-data
 ```
 
 ### Windows
 The easiest way (Docker Desktop):
 ```
-docker volume create sepia-home-share
+docker volume create sepia-home-data
 ```
 **The drawback:** This will create a volume inside your Docker VM (e.g. MobyLinuxVM) which is hard to manage if you want to create a backup of your SEPIA data. It will be shared with other containers though.  
   
@@ -44,20 +44,20 @@ In Windows you might need to do some additional configuration via the 'shared dr
 ## Run SEPIA-Home setup on first start
 
 Before you can run the server you need to set up the database and core-accounts. In newer containers (v2.6.2+) **this is done automatically at first start** and the user data will be stored in a single shared folder (internal folder '$HOME/sepia-home-data'), e.g.:
-* Start the container: `sudo docker run --rm -it --name=sepia_home -p 20726:20726 -v sepia-home-share:/home/admin/sepia-home-data sepia/home:latest`
+* Start the container: `sudo docker run --rm -it --name=sepia_home -p 20726:20726 -v sepia-home-data:/home/admin/sepia-home-data sepia/home:latest`
 * After the first start and a successful setup check the folder `$SEPIA_SHARE/setup/automatic-setup` for the file `results.log`. There you will find the randomly generated passwords for admin, assistant and first user. Delete the file after you have memorized the passwords ;-)
 
 If you want to make **individual changes** or run the setup manually you can start the container with **terminal access**:
-* `sudo docker run --rm -it --name=sepia_home -p 20726:20726 -v sepia-home-share:/home/admin/sepia-home-data sepia/home:latest /bin/bash`
+* `sudo docker run --rm -it --name=sepia_home -p 20726:20726 -v sepia-home-data:/home/admin/sepia-home-data sepia/home:latest /bin/bash`
 * NOTE: If you make changes that are not stored inside the shared folder (like TTS or NGINX settings) you might need to create additional volumes to make this changes persistent (see below).
 
 If you want to run the automatic-setup once again with a modified `config.yaml` you need to create an (empty) file called `docker-setup` inside your shared folder `$SEPIA_SHARE/setup/automatic-setup` next to the config. **NOTE:** If you start the container again this will completely **RESET** your database!
 
 ## Default run command
 
-The default run command for your SEPIA container should make a port available to access the SEPIA server (recommended 20726 but can be anything) and mount your volume (earlier we called it 'sepia-home-share'):
+The default run command for your SEPIA container should make a port available to access the SEPIA server (recommended 20726 but can be anything) and mount your volume (earlier we called it 'sepia-home-data'):
 ```
-sudo docker run --rm --name=sepia_home -p 20726:20726 -v sepia-home-share:/home/admin/sepia-home-data sepia/home:latest
+sudo docker run --rm --name=sepia_home -p 20726:20726 -v sepia-home-data:/home/admin/sepia-home-data sepia/home:latest
 ```
 (may or may not require `sudo`, depending on your setup)
 
@@ -84,14 +84,14 @@ For newer containers **(v2.6.2+) you can simply pull the latest** container to u
   
 If you have an **older container (v2.6.1 or older)** please follow these steps:
 * Close your existing container
-* Create an EMPTY folder for the new user data folder, e.g.: `mkdir /home/[my-user]/sepia-home-share-v2`
-* Run your container with BOTH shared folders and terminal access: 
+* Create an EMPTY folder for the new user data folder, e.g.: `mkdir /home/[my-user]/sepia-home-data`
+* Run your container with BOTH shared folders (assuming the old one is `sepia-home-share`) and terminal access: 
 ```
-sudo docker run --rm -it --name=sepia_home -v sepia-home-share:/home/admin/SEPIA -v /home/[my-user]/sepia-home-share-v2:/home/admin/sepia-home-data sepia/home:[your-version] /bin/bash
+sudo docker run --rm -it --name=sepia_home -v sepia-home-share:/home/admin/SEPIA -v /home/[my-user]/sepia-home-data:/home/admin/sepia-home-data sepia/home:[your-version] /bin/bash
 ```
 * Inside your container go to `$HOME/SEPIA` and run the update script manually: `bash update-sepia.sh`
 * If the process was successful enter the folder again `cd $HOME/SEPIA` and run `bash scripts/create-external-data-folder.sh`. This will create and set up the new user folder, moving all your stuff from your current Docker volume.
 * Exit the container: `exit`
-* Create a new Docker volume using the host folder `/home/[my-user]/sepia-home-share-v2` (or whatever you've used above)
+* Create a Docker volume named `sepia-home-data` using the new host folder `/home/[my-user]/sepia-home-data` (or whatever you've used above)
 * Pull the latest container and start it using your new Docker volume
 * Check if everything is working ^^
