@@ -6,7 +6,7 @@ PLEASE NOTE: This site is still under construction, things might change or docs 
 * [Introduction to the framework](https://github.com/SEPIA-Framework/sepia-docs)
 * [[Requirements]]
 * [Download and quick-start](https://github.com/SEPIA-Framework/sepia-installation-and-setup)
-* [[Preparation of a Raspberry Pi with Raspian|Installation]]
+* [[Preparation of a Raspberry Pi with Raspberry Pi OS|Installation]]
 * [[Create new users and edit user-roles|Create-and-Edit-Users|]]
 
 ### Next steps:
