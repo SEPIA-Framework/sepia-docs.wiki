@@ -67,6 +67,7 @@ server {
 		proxy_read_timeout 14400;
 	}
 	
+	# Mary-TTS (or compatible) server:
 	location /sepia/marytts/ {
 		add_header Access-Control-Allow-Origin "$http_origin" always;
 		add_header Access-Control-Allow-Headers "Origin, Content-Type, Accept" always;
