@@ -28,6 +28,7 @@ server {
 	
 	index index.html index.htm;
 	
+	# SEPIA-Home servers:
 	location /sepia/assist/ {
 		proxy_pass http://[my-sepia-ip]:20721/;
 	}
@@ -45,6 +46,7 @@ server {
 		proxy_read_timeout 14400;
 	}
 
+	# SEPIA STT-Server:
 	location /sepia/stt/ {
 		proxy_pass http://[my-sepia-stt-ip]:20741/;
 	}
@@ -54,6 +56,15 @@ server {
 		proxy_set_header Upgrade $http_upgrade;
 		proxy_set_header Connection $connection_upgrade;
 		proxy_read_timeout 30s;
+	}
+
+	# DIY clients (useful if you need SSL. Add as many as you like):
+	location /sepia/devices/o1/ {
+		proxy_pass http://[my-DIY-client-ip]:9090/;
+		proxy_http_version 1.1;
+		proxy_set_header Upgrade $http_upgrade;
+		proxy_set_header Connection $connection_upgrade;
+		proxy_read_timeout 14400;
 	}
 	
 	location /sepia/marytts/ {
