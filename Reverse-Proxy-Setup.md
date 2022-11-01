@@ -79,7 +79,7 @@ server {
 	# ADD your SSL configuration here ...
 }
 ```
-Replace `[my-example-com]` (e.g. 'sepia.example.com') and `[my-sepia-ip]` (e.g. '192.168.0.10' or 'localhost') with your own values and restart Nginx with `sudo nginx -s reload`.  
+Replace `[my-example-com]` (e.g. 'sepia.example.com'), `[my-sepia-ip]` (e.g. '192.168.0.10' or 'localhost'), etc. with your own values and restart Nginx with `sudo nginx -s reload`.  
 
 ## [Apache HTTP server](https://httpd.apache.org/docs/2.4/howto/reverse_proxy.html) example setup for SEPIA
 
