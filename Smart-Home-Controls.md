@@ -45,7 +45,7 @@ Start the SEPIA Control-HUB and log in with your admin account then open the pag
 <br><span>Example using FHEM as HUB</span>
 </p>
   
-If your smart home HUB is **secured by a username and password** via HTTP basic authentication or an access token delivered via the HTTP request header you currently have to open the 'Core Settings' page in your SEPIA Control-HUB and add this information via the fields `smarthome_hub_auth_type` (e.g. 'Basic' or 'Bearer') and `smarthome_hub_auth_data` (e.g. base64 encoded username:password or access token), e.g.:
+If your smart home HUB is **secured by a username and password** via HTTP basic authentication or an access token delivered via the HTTP request header press the 'Set Authorization' button after loading the HUB info to use the configuration pop-up or open the 'Core Settings' page in your SEPIA Control-HUB and add this information via the fields `smarthome_hub_auth_type` (e.g. 'Basic' or 'Bearer') and `smarthome_hub_auth_data` (e.g. base64 encoded username:password or access token), e.g.:
 ```
 smarthome_hub_auth_type=Bearer
 smarthome_hub_auth_data=...my-token...
