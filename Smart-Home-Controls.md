@@ -8,6 +8,7 @@ SEPIA can use different smart home systems (often called HUBs in this document) 
   - [Setup via Paper UI](#option-a-if-you-create-items-via-paper-ui)
   - [Manual entry of SEPIA tags: device, room, etc.](#option-b-if-you-create-items-via-items-file-credits-to-mtothekay)
 - [Tutorial: FHEM](#tutorial-fhem)
+- [Tutorial: Home Assistant](#tutorial-home-assistant)
 - [Tutorial: SEPIA Internal HUB](#tutorial-sepia-internal-multi-hub)
   - [Setting up FHEM and openHAB interfaces](#using-fhem-and-openhab-interfaces)
     - [Adding new interfaces](#adding-new-interfaces)
@@ -19,6 +20,8 @@ SEPIA can use different smart home systems (often called HUBs in this document) 
     - [Adding new interfaces](#adding-new-interfaces-1)
     - [Finding the device ID](#finding-the-device-id-1)
     - [Device card custom config](#device-custom-config)
+  - [Setting up Home Assistant](#using-the-home-assistant-interface)
+    - [Adding new interfaces](#adding-new-interfaces-2)
 - [Testing](#testing)
 
 # Quick setup
@@ -86,7 +89,7 @@ If you have questions/comments about SEPIA + openHAB you can check out the [offi
   
 ### Installation
 Please see the openHAB [installation guide](https://www.openhab.org/docs/installation/) and [documentation](https://www.openhab.org/docs/#getting-started) to learn how to set up your openHAB server if you've never used one before (it is open-source and works very well on a Raspberry Pi ^_^).  
-SEPIA can use [openHAB](https://www.openhab.org/) to control numerous smart home devices out-of-the-box after you've set up the connection between SEPIA and your openHAB server as described [previously](https://github.com/SEPIA-Framework/sepia-docs/wiki/Smart-Home-Controls#access-to-a-smart-home-hub). Typically the address for the openHAB REST interface is the IP-address followed by port 8080, e.g.: `http://192.168.178.13:8080`. The `smarthome_hub_name` is `openhab`.  
+SEPIA can use [openHAB](https://www.openhab.org/) to control numerous smart home devices out-of-the-box after you've set up the connection between SEPIA and your openHAB server as described [previously](https://github.com/SEPIA-Framework/sepia-docs/wiki/Smart-Home-Controls#access-to-a-smart-home-hub). Typically the address of the openHAB REST interface is the IP-address followed by port 8080, e.g.: `http://192.168.178.13:8080`. The `smarthome_hub_name` is `openhab`.  
 
 **NOTE 1:** Since openHAB 3 authentication seems to be mandatory! In this case please use auth. type `Bearer` with your API token or use `Basic` and **activate basic authentication in your openHAB settings**.  
   
@@ -123,13 +126,17 @@ Tags and possible values (SEPIA-Home v2.5.0):
 <br>
 
 * light
+* temperature_control
 * heater
+* air_conditioner
+* fan
 * tv
 * music_player
 * fridge
 * oven
 * coffee_maker
 * roller_shutter
+* garage_door
 * power_outlet
 * sensor
 * device
@@ -152,12 +159,14 @@ Tags and possible values (SEPIA-Home v2.5.0):
 * childsroom
 * garage
 * basement
+* garden
 * terrace
 * balcony
-* garden
-* shack
-* hallway
 * sunroom
+* hallway
+* entrance
+* shack
+* attic
 * other
 * unassigned
 
@@ -204,11 +213,30 @@ If you have questions/comments about SEPIA + FHEM you can check out the [officia
 
 ### Installation
 Please visit the [FHEM homepage](https://fhem.de) to learn how to set up and use your open-source FHEM server if you've never used one before.  
-SEPIA can use FHEM to control numerous smart home devices out-of-the-box after you've set up the connection between SEPIA and your FHEM server as described [previously](https://github.com/SEPIA-Framework/sepia-docs/wiki/Smart-Home-Controls#access-to-a-smart-home-hub). Typically the address for the FHEM REST interface is the IP-address followed by port 8083 and path '/fhem', e.g.: `http://192.168.178.13:8083/fhem`. The `smarthome_hub_name` is `fhem`.
+SEPIA can use FHEM to control numerous smart home devices out-of-the-box after you've set up the connection between SEPIA and your FHEM server as described [previously](https://github.com/SEPIA-Framework/sepia-docs/wiki/Smart-Home-Controls#access-to-a-smart-home-hub). Typically the address of the FHEM REST interface is the IP-address followed by port 8083 and path '/fhem', e.g.: `http://192.168.178.13:8083/fhem`. The `smarthome_hub_name` is `fhem`.
   
 ### Registration of SEPIA and tweaking devices
 SEPIA will recognize some items automatically depending on the attributes set in FHEM but you can easily configure each one via the SEPIA Control-HUB. Simply follow the steps mentioned in the [previous section](https://github.com/SEPIA-Framework/sepia-docs/wiki/Smart-Home-Controls#configuration-of-devices) to load device-cards. Before you can change the item configuration make sure to press the **register SEPIA** button (this will create SEPIA attributes on the FHEM server). Item configuration changes are sent to the FHEM server directly **BUT** will only be stored permanently in your FHEM HUB after you've pressed the ['save config' button of FHEM](https://wiki.fhem.de/wiki/Configuration) (this might be different for non-default FHEM setups).  
 To check if an item is configured correctly and responses to the SEPIA interface you can use the 'toggle' button on the top right of each device-card.
+
+***
+
+# Tutorial: Home Assistant
+
+If you have questions/comments about SEPIA + Home Assistant feel free to create new issues [here](https://github.com/SEPIA-Framework/sepia-docs/issues) or mention `@sepia-assistant` when you use the [official HA community page](https://community.home-assistant.io).
+
+### Installation
+Please visit the [Home Assistant homepage](https://www.home-assistant.io) to learn how to set up and use your open-source HA server if you've never used one before.  
+Unfortunately SEPIA cannot auto-detect your Home Assistant devices out-of-the-box, but you have 3 options to set up the connection. Either use the [SEPIA Internal Multi-HUB](#using-the-home-assistant-interface) (see below) and store the information in your SEPIA database or use the Home Assistant `configuration.yaml` file and create device templates or intents.  
+If you prefer to use templates or intents make sure to add the Home Assistant URL and long-lived access token as described [previously](https://github.com/SEPIA-Framework/sepia-docs/wiki/Smart-Home-Controls#access-to-a-smart-home-hub). Typically the address of the Home Assistant REST interface is the IP-address followed by port 8123, e.g.: `http://192.168.178.13:8123` and the access token can be generated following [this HA tutorial](https://developers.home-assistant.io/docs/auth_api/#long-lived-access-token). The `smarthome_hub_name` is `home_assistant`.
+  
+### Configuration via templates
+
+TBD
+
+### Configuration via intents
+
+TBD
 
 ***
 
@@ -374,6 +402,14 @@ You might have noticed that the example above shows an entry for the field **'Cu
 </p> 
 
 The default commands in SEPIA to enable (switch on/open/etc.) or disable (switch off/close/etc.) devices are `"enable":"on"` and `"disable":"off"`, but in our specific ioBroker example this will not work. Our device only accepts numbers and interprets them as percentage. So we apply "Custom Config" to overwrite them using "100" (%) for on and "0" (%) for "off". Any values in between will simply be numbers as well `"number":"<val>"` e.g. for sentences like "Set the lights to 50%". `<val>` here simply means "value" as given by the user (e.g. 50). In some situations your devices may support more complex input values like "disco" for a special lamp or simply a channel name for your TV. If you need to handle these values you can use the field `"raw"` together with state type "raw text".
+
+## Using the Home Assistant interface
+
+TBD
+
+### Adding new Interfaces
+
+TBD
 
 ***
 
