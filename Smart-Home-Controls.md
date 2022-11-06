@@ -268,7 +268,8 @@ Now we need to do the following things to connect this "virtual" device to a rea
 * Choose the device **'Type'**. This will define the way how you interact with the device later. For example a 'light' will be triggered by the sentence "switch on the light in the living-room". If your device does not fit to any given type you can always choose 'device' and use sentences like "Switch on device [name]".
 * Choose the **'Room'** the device will be in and optionally add an index number. For example 'Bath' and '2'. You can use the value 'Other' in combination with the index for sentences like "Lights in room 202".
 * Press the floppy button on the top right to **store** the current device configuration in the SEPIA database before you continue.
-* The next step is to create the **'Interface'** that will connect SEPIA to your devices and then select the **'Int. Device Id'** (Int. = Internal) of a specific device accessible via the same interface. Continue with one of the examples below to use for example FHEM, openHAB, MQTT or ioBroker.
+* The next step is to create the **'Interface'** that will connect SEPIA to your devices and then select the **'Int. Device Id'** (Int. = Interface) of a specific device accessible via the same interface. Continue with one of the examples below to use for example FHEM, openHAB, MQTT or ioBroker.
+* Some HUB interfaces like 'Home Assistant' use multiple different endpoints to read and control devices. In this case you need to add a **'Int. dev. config'** (Interface device configuration). Learn more about it in the Home Assistant section below.
 * Bonus: Check out the [custom config](#device-custom-config) section below for more info about **'Custom Config'** and **'State type'** field.
 
 ## Using FHEM and openHAB Interfaces
@@ -401,11 +402,27 @@ The default commands in SEPIA to enable (switch on/open/etc.) or disable (switch
 
 ## Using the Home Assistant interface
 
-TBD
+TODO: Add info
 
 ### Adding new Interfaces
 
-TBD
+TODO: Add info
+
+<p align="center">
+  <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/home_assistant_sample_interface.png" alt="Home Assistant interface example"/>
+<br><span>Example interface for Home Assistant</span>
+</p> 
+
+### Interface Device Configuration
+
+The Home Assistant interface requires certain additional information about devices to read the correct state and write data using the correct service or intent.  
+  
+TODO: Add info
+
+<p align="center">
+  <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/device_interface_custom_config.png" alt="Home Assistant interface device config example"/>
+<br><span>Example for the Home Assistant interface device configuration</span>
+</p> 
 
 ***
 
