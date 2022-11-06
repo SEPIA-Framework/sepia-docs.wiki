@@ -424,6 +424,17 @@ TODO: Add info
 <br><span>Example for the Home Assistant interface device configuration</span>
 </p> 
 
+### Example
+
+TODO: Add info
+
+Here is the final result:
+
+<p align="center">
+  <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/home_assistant_sample_card.png" alt="Home Assistant device card example"/>
+<br><span>Example device card for Home Assistant connections</span>
+</p> 
+
 ***
 
 # Testing
