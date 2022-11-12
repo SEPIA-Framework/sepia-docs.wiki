@@ -223,16 +223,36 @@ If you have questions/comments about SEPIA + Home Assistant feel free to create 
 
 ### Installation
 Please visit the [Home Assistant homepage](https://www.home-assistant.io) to learn how to set up and use your open-source HA server if you've never used one before.  
-Unfortunately SEPIA cannot auto-detect your Home Assistant devices out-of-the-box, but you have 3 options to set up the connection. Either use the [SEPIA Internal Multi-HUB](#using-the-home-assistant-interface) (see below) and store the information in your SEPIA database or use the Home Assistant `configuration.yaml` file and create device templates or intents.  
-If you prefer to use templates or intents make sure to add the Home Assistant URL and long-lived access token as described [previously](https://github.com/SEPIA-Framework/sepia-docs/wiki/Smart-Home-Controls#access-to-a-smart-home-hub). Typically the address of the Home Assistant REST interface is the IP-address followed by port 8123, e.g.: `http://192.168.178.13:8123` and the access token can be generated following [this HA tutorial](https://developers.home-assistant.io/docs/auth_api/#long-lived-access-token). The `smarthome_hub_name` is `home_assistant`.
+Unfortunately SEPIA cannot auto-detect all of the required properties to control your Home Assistant devices out-of-the-box, but you have 2 options to add the missing configuration data. Either use the [SEPIA Internal Multi-HUB](#using-the-home-assistant-interface) (see below) and store the information in your SEPIA database or use the Home Assistant `configuration.yaml` file and create device templates.  
+If you prefer to use templates make sure to add the Home Assistant URL and long-lived access token as described [previously](https://github.com/SEPIA-Framework/sepia-docs/wiki/Smart-Home-Controls#access-to-a-smart-home-hub). Typically the address of the Home Assistant REST interface is the IP-address followed by port 8123, e.g.: `http://192.168.178.13:8123` and the access token can be generated following [this HA tutorial](https://developers.home-assistant.io/docs/auth_api/#long-lived-access-token). The `smarthome_hub_name` is `home_assistant`.
   
 ### Configuration via templates
 
-TBD
+This section will explain how to use sensor templates as link between SEPIA and Home Assistant. The idea is to create a kind of "proxy" device that stores all required SEPIA properties as persistent attributes. SEPIA will then use this info to read the state of the device and send commands via Home Assistant [services](https://www.home-assistant.io/docs/scripts/service-calls/) or [intents](https://www.home-assistant.io/integrations/intent_script/).
 
-### Configuration via intents
+TODO: ADD MORE INFO
 
-TBD
+Example template for a HUE light:
+```
+template:
+  - sensor:
+      - unique_id: 'sepia_device_0001'
+        name: 'SEPIA Light LV 1'
+        state: '{{ True }}'
+        availability: '{{ states.light.hue_white_lamp_1 is not none }}'
+        icon: 'mdi:transit-connection-variant'
+        attributes:
+          sepia-interface-device: 'light.hue_white_lamp_1'
+          sepia-interface-config: '{"default": {"state": "off", "value": "0"}, "set": {"service": "light/turn_on", "write": "<attributes.brightness_pct>"}, "read": "round(<attributes.brightness>*0.392)", "off": {"service": "light/turn_off"}, "on": {"service": "light/turn_on"}}'
+          sepia-state: '{{ ((state_attr("light.hue_white_lamp_1", "brightness")|default(0, true) / 255) * 100)|round }}'
+          sepia-state-type: 'number_percent'
+          sepia-type: 'light'
+          sepia-name: 'Ceiling'
+          sepia-room: 'livingroom'
+          sepia-room-index: ''
+          sepia-mem-state: 70
+          sepia-set-cmds: '{"enable": 70, "disable": 0, "number": "<val>", "raw": "<val>"}'
+```
 
 ***
 
@@ -423,6 +443,34 @@ TODO: Add info
   <img src="https://github.com/SEPIA-Framework/sepia-docs/raw/master/docs/images/smarthome/device_interface_custom_config.png" alt="Home Assistant interface device config example"/>
 <br><span>Example for the Home Assistant interface device configuration</span>
 </p> 
+
+
+### Using intents
+
+TBD
+
+Example intent, added to HA `configuration.yaml` file:
+```
+intent:
+
+intent_script:
+  SepiaDemoOn:
+    action:
+      service: persistent_notification.create
+      data:
+        message: "Hello from SEPIA demo intent ON!\nEntity: **{{ entity_id }}**"
+  SepiaDemoSet:
+    action:
+      service: persistent_notification.create
+      data:
+        message: "Hello from SEPIA demo intent SET!\nEntity: **{{ entity_id }}**\nState: **{{ state }}**"
+  SepiaDemoOff:
+    action:
+      service: persistent_notification.create
+      data:
+        message: "Hello from SEPIA demo intent OFF!\nEntity: **{{ entity_id }}**"
+
+```
 
 ### Example
 
