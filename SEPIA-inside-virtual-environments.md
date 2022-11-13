@@ -93,5 +93,5 @@ sudo docker run --rm -it --name=sepia_home -v sepia-home-share:/home/admin/SEPIA
 * If the process was successful enter the folder again `cd $HOME/SEPIA` and run `bash scripts/create-external-data-folder.sh`. This will create and set up the new user folder, moving all your stuff from your current Docker volume.
 * Exit the container: `exit`
 * Create a Docker volume named `sepia-home-data` using the new host folder `/home/[my-user]/sepia-home-data` (or whatever you've used above)
-* Pull the latest container and start it using your new Docker volume
+* Pull the latest container and start it using your new Docker volume. **Remove** the old volume!
 * Check if everything is working ^^
