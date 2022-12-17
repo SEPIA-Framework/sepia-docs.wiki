@@ -62,3 +62,14 @@ youtube_api_url=https://youtube.googleapis.com/youtube/v3/search
 spotify_client_id=...
 spotify_client_secret=...
 ```
+
+### Soccer - German Bundesliga - OpenLigaDB
+
+**Info:** Used to generate direct answers for the current German 1. Bundesliga season.  
+**Get key:** OpenLigaDB is completely free, so use reasonable and consider supporting them: https://www.openligadb.de  
+**Values in config file:**  
+Look for the entry `background_workers` and add the string `OpenLigaDB-worker` to the existing entry, e.g.:
+```
+background_workers=JSON-Backup-worker,RSS-feed-worker,OpenLigaDB-worker
+```
+
